@@ -1,0 +1,6 @@
+{
+  "name": "White Palace Tours Agency",
+  "description": "Specialising in crafting bespoke vacations for adventurous couples and families across the world.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

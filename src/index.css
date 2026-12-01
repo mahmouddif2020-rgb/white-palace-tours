@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: 'Playfair Display', Georgia, Cambria, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-arabic: 'Cairo', 'Segoe UI', Tahoma, Arial, sans-serif;
+  --color-sand-50: #faf8f5;
+  --color-sand-100: #f4efe6;
+  --color-sand-200: #e9decb;
+  --color-sand-300: #dac9ac;
+  --color-gold-500: #c5a059;
+  --color-gold-600: #b08d46;
+  --color-gold-700: #937435;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    color: #1c1917;
+    background-color: #faf9f6;
+  }
+
+  h1, h2, h3, .font-serif-luxury {
+    font-family: var(--font-serif);
+  }
+
+  [dir="rtl"],
+  [dir="rtl"] body,
+  [dir="rtl"] h1,
+  [dir="rtl"] h2,
+  [dir="rtl"] h3,
+  [dir="rtl"] h4,
+  [dir="rtl"] .font-serif,
+  [dir="rtl"] .font-serif-luxury {
+    font-family: 'Cairo', 'Segoe UI', Tahoma, Arial, sans-serif;
+  }
+
+  .font-cairo {
+    font-family: 'Cairo', 'Segoe UI', Tahoma, Arial, sans-serif !important;
+  }
+
+  /* Custom scrollbars matching the White Palace warm ivory & gold theme */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #c5a059 #f4efe6;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #f4efe6;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: #c5a059;
+    border-radius: 9999px;
+    border: 2px solid #f4efe6;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: #b08d46;
+  }
+}
