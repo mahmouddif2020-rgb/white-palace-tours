@@ -766,8 +766,8 @@ export const CUSTOMER_REVIEWS: {
   {
     name: { ar: 'أنوار شفيق', en: 'Anwar Shafiq' },
     text: {
-      ar: 'انتم شركة محترمة طول عمركم عنكم أمانة في كل حاجة. ياريت تكون متوفر برنامج عمرة ورمضان ختام مكة.',
-      en: 'You are a respected company, honest in everything, always. I hope a Umrah and Ramadan programme ending in Makkah becomes available.',
+      ar: 'انتم شركة محترمة طول عمركم عنكم أمانة في كل حاجة.',
+      en: 'You are a respected company, honest in everything, always.',
     },
   },
 ];
