@@ -103,16 +103,37 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
     return Object.keys(newErrors).length === 0;
   };
 
+  const buildInquiryUrl = (reference: string) => {
+    const lines = isRtl
+      ? [
+          `استفسار من موقع وايت بالاس (${reference})`,
+          `الاسم: ${formData.name}`,
+          `الموبايل: ${formData.phone}`,
+          `الإيميل: ${formData.email}`,
+          formData.message ? `التفاصيل: ${formData.message}` : '',
+        ]
+      : [
+          `Website inquiry (${reference})`,
+          `Name: ${formData.name}`,
+          `Phone: ${formData.phone}`,
+          `Email: ${formData.email}`,
+          formData.message ? `Details: ${formData.message}` : '',
+        ];
+
+    return `${AGENCY_INFO.whatsappUrl}?text=${encodeURIComponent(
+      lines.filter(Boolean).join('\n')
+    )}`;
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!validate()) return;
 
     setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
-      const generatedCode = `WP-${Math.floor(1000 + Math.random() * 9000)}`;
-      setSubmittedRef(generatedCode);
-    }, 600);
+    const generatedCode = `WP-${Math.floor(1000 + Math.random() * 9000)}`;
+    window.open(buildInquiryUrl(generatedCode), '_blank', 'noopener');
+    setSubmittedRef(generatedCode);
+    setIsSubmitting(false);
   };
 
   const handleReset = () => {
@@ -339,7 +360,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                     <CheckCircle2 className="w-7 h-7 text-emerald-600 shrink-0" />
                     <div>
                       <h4 className={`${isRtl ? 'font-cairo' : 'font-serif'} text-lg font-bold`}>
-                        {isRtl ? 'تم استلام طلبك بكل سرور' : 'Inquiry Received with Pleasure'}
+                        {isRtl ? 'استفسارك جاهز على واتساب' : 'Your inquiry is ready on WhatsApp'}
                       </h4>
                       <p className="text-xs text-emerald-800">
                         {isRtl ? 'الرقم المرجعي:' : 'Reference Number:'}{' '}
@@ -353,33 +374,28 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                   <p className="text-xs text-emerald-900 leading-relaxed">
                     {isRtl ? (
                       <>
-                        شكراً لك يا <strong className="font-semibold">{formData.name}</strong>! يقوم
-                        أحد خبراء السفر في مكتبنا بالجيزة بمراجعة طلبك وسيتواصل معك عبر{' '}
-                        <strong className="font-semibold">{formData.email}</strong> اليوم.
+                        فتحنالك واتساب الشركة ومكتوب فيه كل بياناتك يا{' '}
+                        <strong className="font-semibold">{formData.name}</strong>، محتاج بس تضغط
+                        إرسال هناك. لو مفتحش، اضغط الزرار اللي تحت.
                       </>
                     ) : (
                       <>
-                        Thank you, <strong className="font-semibold">{formData.name}</strong>! One of
-                        our bespoke travel architects from our Giza office is reviewing your request
-                        and will contact you at{' '}
-                        <strong className="font-semibold">{formData.email}</strong> today.
+                        We opened WhatsApp with your details,{' '}
+                        <strong className="font-semibold">{formData.name}</strong>. Just press send
+                        there. If it did not open, use the button below.
                       </>
                     )}
                   </p>
 
                   <div className="pt-3 border-t border-emerald-200/60 flex flex-wrap items-center justify-between gap-3">
                     <a
-                      href={`${AGENCY_INFO.whatsappUrl}?text=${encodeURIComponent(
-                        isRtl
-                          ? `مرحباً وايت بالاس للسياحة، قمت للتو بإرسال استفسار برقم #${submittedRef} باسم ${formData.name}.`
-                          : `Hello White Palace Tours, I just submitted inquiry #${submittedRef} for ${formData.name}.`
-                      )}`}
+                      href={buildInquiryUrl(submittedRef)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-lg transition-colors inline-flex items-center gap-2"
                     >
                       <MessageCircle className="w-4 h-4" />
-                      <span>{isRtl ? 'تواصل أسرع عبر واتساب' : 'Speed up via WhatsApp'}</span>
+                      <span>{isRtl ? 'افتح واتساب' : 'Open WhatsApp'}</span>
                     </a>
 
                     <button

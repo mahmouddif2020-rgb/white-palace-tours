@@ -55,10 +55,10 @@ export const AGENCY_INFO = {
     en: 'Tours',
   },
   shortName: 'whitepalace',
-  phone: '+20.1153357335',
-  phoneFormatted: '+20 115 335 7335',
-  whatsappUrl: 'https://wa.me/201153357335',
-  email: 'contact@whitepalacetours.com',
+  phone: '+20.1281755591',
+  phoneFormatted: '+20 128 175 5591',
+  whatsappUrl: 'https://wa.me/201281755591',
+  email: 'info@whitepalacetours.com',
   address: {
     ar: 'الحي الرابع، المجاورة السادسة، عمارة 1363، مدينة 6 أكتوبر، الجيزة 12573',
     en: 'District 4, Neighborhood 6, Block 1363, 6th of October, Giza 12573',
@@ -791,8 +791,8 @@ export const FAQS = [
       en: 'Can we visit your office in 6th of October, Giza?',
     },
     a: {
-      ar: 'نعم بالتأكيد! يسعدنا استقبالكم في مكتبنا بالحي الرابع، المجاورة السادسة، عمارة 1363، مدينة 6 أكتوبر، الجيزة. نعمل يومياً من الساعة 09:00 صباحاً حتى 17:00 مساءً. يمكنكم الاتصال بنا على +20.1153357335 لحجز استشارة سفر خاصة.',
-      en: 'Yes! You are welcome to visit our office at District 4, Neighborhood 6, Block 1363, 6th of October, Giza. We are open Monday to Sunday from 09:00 to 17:00. Feel free to call us at +20.1153357335 to schedule a private travel consultation.',
+      ar: 'نعم بالتأكيد! يسعدنا استقبالكم في مكتبنا بالحي الرابع، المجاورة السادسة، عمارة 1363، مدينة 6 أكتوبر، الجيزة. نعمل يومياً من الساعة 09:00 صباحاً حتى 17:00 مساءً. يمكنكم الاتصال بنا على +20 128 175 5591 لحجز استشارة سفر خاصة.',
+      en: 'Yes! You are welcome to visit our office at District 4, Neighborhood 6, Block 1363, 6th of October, Giza. We are open Monday to Sunday from 09:00 to 17:00. Feel free to call us at +20 128 175 5591 to schedule a private travel consultation.',
     },
   },
   {
