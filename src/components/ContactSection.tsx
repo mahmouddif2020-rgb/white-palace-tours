@@ -28,7 +28,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
     name: '',
     email: '',
     phone: '',
-    partyType: 'couple',
+    partyType: 'umrah',
     selectedPackageId: inquiryPackageId || '',
     message: '',
   });
@@ -175,7 +175,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
       name: '',
       email: '',
       phone: '',
-      partyType: 'couple',
+      partyType: 'umrah',
       selectedPackageId: '',
       message: '',
     });
@@ -250,7 +250,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
 
                 <div className="pt-2 ps-8">
                   <a
-                    href={AGENCY_INFO.googleMapsUrl}
+                    href={AGENCY_INFO.googleMapsDirectionsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 text-xs font-semibold text-neutral-900 hover:text-[#b08d46] transition-colors underline"

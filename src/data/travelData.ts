@@ -68,7 +68,9 @@ export const AGENCY_INFO = {
     en: 'District 4, Neighborhood 6, Giza',
   },
   googleMapsUrl:
-    'https://www.google.com/maps/search/?api=1&query=district+4+neighborhood+6+block+1363+6th+of+October+Giza+12573',
+    'https://www.google.com/maps/search/?api=1&query=%D9%88%D8%A7%D9%8A%D8%AA%20%D8%A8%D8%A7%D9%84%D8%A7%D8%B3%20%D9%84%D9%84%D8%B3%D9%8A%D8%A7%D8%AD%D8%A9%206%20%D8%A3%D9%83%D8%AA%D9%88%D8%A8%D8%B1',
+  googleMapsDirectionsUrl:
+    'https://www.google.com/maps/dir/?api=1&destination=29.9488769%2C30.9270456&travelmode=driving',
   workingHours: {
     days: {
       ar: 'السبت – الخميس',

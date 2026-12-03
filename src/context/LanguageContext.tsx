@@ -15,6 +15,14 @@ const LanguageContext = createContext<LanguageContextValue | undefined>(undefine
 
 export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [lang, setLangState] = useState<Language>(() => {
+    // An /en URL always wins, so a shared English link opens in English.
+    try {
+      const path = window.location.pathname.replace(/\/+$/, '');
+      if (path === '/en' || path.endsWith('/en')) return 'en';
+      if (path === '/ar' || path.endsWith('/ar')) return 'ar';
+    } catch {
+      // Ignore location access errors
+    }
     try {
       const saved = localStorage.getItem(LANG_STORAGE_KEY);
       if (saved === 'en' || saved === 'ar') {
@@ -32,8 +40,8 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     document.documentElement.lang = lang;
     document.documentElement.dir = isRtl ? 'rtl' : 'ltr';
     document.title = isRtl
-      ? 'وايت بالاس للرحلات والسياحة | عطلات مصممة خصيصاً حول العالم'
-      : 'White Palace Tours Agency | Bespoke Vacations Across the World';
+      ? 'وايت بالاس للسياحة | حج وعمرة وتذاكر طيران وتأشيرات — 6 أكتوبر'
+      : 'White Palace Tours | Hajj, Umrah, flight tickets and visas — 6th of October';
   }, [lang, isRtl]);
 
   const setLang = (newLang: Language) => {
@@ -42,6 +50,13 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       localStorage.setItem(LANG_STORAGE_KEY, newLang);
     } catch {
       // Ignore storage write errors
+    }
+    try {
+      const base = window.location.pathname.replace(/\/en\/?$/, '/').replace(/\/ar\/?$/, '/');
+      const nextPath = newLang === 'en' ? `${base.replace(/\/$/, '')}/en/` : base;
+      window.history.replaceState(null, '', nextPath + window.location.search + window.location.hash);
+    } catch {
+      // Ignore history errors
     }
   };
 
