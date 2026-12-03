@@ -2,6 +2,7 @@ import React from 'react';
 import { Plane, FileCheck2, Check, MessageCircle, ArrowLeft } from 'lucide-react';
 import { AGENCY_INFO } from '../data/travelData';
 import { useLanguage } from '../context/LanguageContext';
+import flightsImg from '../assets/images/flight-section-2026.jpg';
 
 interface ServiceCard {
   id: string;
@@ -13,6 +14,7 @@ interface ServiceCard {
   href: string;
   linkLabel: { ar: string; en: string };
   waText: { ar: string; en: string };
+  image?: { src: string; alt: { ar: string; en: string } };
 }
 
 const SERVICES: ServiceCard[] = [
@@ -44,6 +46,13 @@ const SERVICES: ServiceCard[] = [
     waText: {
       ar: 'مرحباً وايت بالاس، عايز أستفسر عن تذكرة طيران.',
       en: 'Hello White Palace, I would like to ask about a flight ticket.',
+    },
+    image: {
+      src: flightsImg,
+      alt: {
+        ar: 'طائرة فوق السحاب عند الغروب',
+        en: 'An aircraft above the clouds at sunset',
+      },
     },
   },
   {
@@ -113,8 +122,16 @@ export const FlightsVisasSection: React.FC = () => {
             return (
               <article
                 key={service.id}
-                className="flex flex-col rounded-xl border border-neutral-200/90 bg-[#FAF9F6] p-6 sm:p-8"
+                className="flex flex-col overflow-hidden rounded-xl border border-neutral-200/90 bg-[#FAF9F6] p-6 sm:p-8"
               >
+                {service.image && (
+                  <img
+                    src={service.image.src}
+                    alt={service.image.alt[lang]}
+                    loading="lazy"
+                    className="-mx-6 -mt-6 mb-6 h-40 w-[calc(100%+3rem)] object-cover sm:-mx-8 sm:-mt-8 sm:mb-7 sm:h-44 sm:w-[calc(100%+4rem)]"
+                  />
+                )}
                 <div className="flex items-center gap-3.5 mb-4">
                   <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#c5a059]/15 border border-[#c5a059]/30">
                     <Icon className="h-5 w-5 text-[#b08d46]" />

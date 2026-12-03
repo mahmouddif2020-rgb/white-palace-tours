@@ -1,6 +1,7 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { ArrowRight, Compass, ShieldCheck, BadgeCheck, MessageCircle } from 'lucide-react';
 import heroImg from '../assets/images/haram-hero-2026.jpg';
+import flightHeroImg from '../assets/images/flight-hero-2026.jpg';
 import { AGENCY_INFO } from '../data/travelData';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -8,8 +9,38 @@ interface HeroProps {
   onExploreClick: () => void;
 }
 
+const HERO_SLIDES = [
+  {
+    src: heroImg,
+    alt: {
+      ar: 'الكعبة المشرفة في الحرم المكي وسط المعتمرين',
+      en: 'The Kaaba in the Grand Mosque in Makkah, surrounded by pilgrims',
+    },
+    position: 'center 22%',
+  },
+  {
+    src: flightHeroImg,
+    alt: {
+      ar: 'جناح طائرة فوق السحاب في رحلة طيران',
+      en: 'An aircraft wing above the clouds on a flight',
+    },
+    position: 'center 50%',
+  },
+];
+
 export const Hero: React.FC<HeroProps> = ({ onExploreClick }) => {
   const { lang, isRtl } = useLanguage();
+  const [slide, setSlide] = useState(0);
+
+  useEffect(() => {
+    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+    const timer = window.setInterval(() => {
+      setSlide((current) => (current + 1) % HERO_SLIDES.length);
+    }, 7000);
+    return () => window.clearInterval(timer);
+  }, []);
 
   const whatsappHref = `${AGENCY_INFO.whatsappUrl}?text=${encodeURIComponent(
     isRtl
@@ -38,12 +69,18 @@ export const Hero: React.FC<HeroProps> = ({ onExploreClick }) => {
   return (
     <section className="relative min-h-[88vh] flex items-center justify-center overflow-hidden bg-neutral-950 text-white">
       <div className="absolute inset-0 z-0">
-        <img
-          src={heroImg}
-          alt={isRtl ? 'الكعبة المشرفة في الحرم المكي وسط المعتمرين' : 'The Kaaba in the Grand Mosque in Makkah, surrounded by pilgrims'}
-          referrerPolicy="no-referrer"
-          className="w-full h-full object-cover object-[center_22%] transform scale-105 brightness-[0.92] animate-in fade-in zoom-in-95 duration-1000 ease-out"
-        />
+        {HERO_SLIDES.map((item, index) => (
+          <img
+            key={item.src}
+            src={item.src}
+            alt={item.alt[lang]}
+            referrerPolicy="no-referrer"
+            style={{ objectPosition: item.position }}
+            className={`absolute inset-0 w-full h-full object-cover transform scale-105 brightness-[0.92] transition-opacity duration-[1400ms] ease-in-out ${
+              index === slide ? 'opacity-100' : 'opacity-0'
+            }`}
+          />
+        ))}
         <div className="absolute inset-0 bg-gradient-to-t from-neutral-950/85 via-neutral-950/50 to-neutral-950/55" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(3,10,8,0.55)_0%,rgba(3,10,8,0.28)_45%,rgba(3,10,8,0)_72%)]" />
       </div>
