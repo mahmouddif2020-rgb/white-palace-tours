@@ -65,7 +65,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
       const hour = parseInt(cairoParts.find((p) => p.type === 'hour')?.value || '0', 10);
       const weekday = cairoParts.find((p) => p.type === 'weekday')?.value || '';
       if (weekday === 'Fri') return false;
-      return hour >= 9 && hour < 19;
+      return hour >= 10 && hour < 19;
     } catch {
       return true;
     }

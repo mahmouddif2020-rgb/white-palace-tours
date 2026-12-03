@@ -74,7 +74,7 @@ export const AGENCY_INFO = {
       ar: 'السبت – الخميس',
       en: 'Saturday – Thursday',
     },
-    time: '09:00 – 19:00',
+    time: '10:00 – 19:00',
     closed: {
       ar: 'الجمعة إجازة',
       en: 'Closed on Friday',
@@ -83,7 +83,7 @@ export const AGENCY_INFO = {
       ar: 'بتوقيت القاهرة',
       en: 'Cairo Time',
     },
-    openHour: 9,
+    openHour: 10,
     closeHour: 19,
     closedWeekday: 5,
   },
@@ -796,8 +796,8 @@ export const FAQS = [
       en: 'Do you follow up with me during the trip?',
     },
     a: {
-      ar: 'أيوه، فريق الشركة بيتابع معاك على واتساب والتليفون من أول الحجز لحد العودة، خلال مواعيد العمل: من 9 الصبح لـ 7 بالليل، السبت للخميس.',
-      en: 'Yes. Our team follows up with you on WhatsApp and phone from booking to return, during working hours: 9 am to 7 pm, Saturday to Thursday.',
+      ar: 'أيوه، فريق الشركة بيتابع معاك على واتساب والتليفون من أول الحجز لحد العودة، خلال مواعيد العمل: من 10 الصبح لـ 7 بالليل، السبت للخميس.',
+      en: 'Yes. Our team follows up with you on WhatsApp and phone from booking to return, during working hours: 10 am to 7 pm, Saturday to Thursday.',
     },
   },
   {
@@ -816,8 +816,8 @@ export const FAQS = [
       en: 'Can we visit your office in 6th of October?',
     },
     a: {
-      ar: 'أيوه، يسعدنا استقبالك في مكتبنا: الحي الرابع، المجاورة السادسة، عمارة 1363، مدينة 6 أكتوبر، الجيزة. مواعيد العمل من 9 الصبح لـ 7 بالليل، السبت للخميس، والجمعة إجازة. كلّمنا على 01281755591 قبل ما تيجي.',
-      en: 'Yes, you are welcome at our office: District 4, Neighbourhood 6, Building 1363, 6th of October, Giza. Open 9 am to 7 pm, Saturday to Thursday; closed Friday. Call 01281755591 before you come.',
+      ar: 'أيوه، يسعدنا استقبالك في مكتبنا: الحي الرابع، المجاورة السادسة، عمارة 1363، مدينة 6 أكتوبر، الجيزة. مواعيد العمل من 10 الصبح لـ 7 بالليل، السبت للخميس، والجمعة إجازة. كلّمنا على 01281755591 قبل ما تيجي.',
+      en: 'Yes, you are welcome at our office: District 4, Neighbourhood 6, Building 1363, 6th of October, Giza. Open 10 am to 7 pm, Saturday to Thursday; closed Friday. Call 01281755591 before you come.',
     },
   },
 ];
