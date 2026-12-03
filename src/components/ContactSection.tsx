@@ -106,6 +106,33 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
     return Object.keys(newErrors).length === 0;
   };
 
+  const tripTypeLabels: { ar: Record<string, string>; en: Record<string, string> } = {
+    ar: {
+      umrah: 'عمرة',
+      hajj: 'حج',
+      flight: 'تذاكر طيران',
+      visa: 'تأشيرات',
+      couple: 'زوجان / شهر عسل',
+      family: 'عائلة مع أطفال',
+      group: 'مجموعة خاصة / أصدقاء',
+      solo: 'رحلة فردية',
+    },
+    en: {
+      umrah: 'Umrah',
+      hajj: 'Hajj',
+      flight: 'Flight tickets',
+      visa: 'Visas',
+      couple: 'Couple / Honeymoon',
+      family: 'Family with Children',
+      group: 'Private Group / Friends',
+      solo: 'Solo traveller',
+    },
+  };
+
+  const selectedProgrammeLabel = formData.selectedPackageId
+    ? EXPERIENCES.find((exp) => exp.id === formData.selectedPackageId)?.title[lang] || ''
+    : '';
+
   const buildInquiryUrl = (reference: string) => {
     const lines = isRtl
       ? [
@@ -113,6 +140,8 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
           `الاسم: ${formData.name}`,
           `الموبايل: ${formData.phone}`,
           `الإيميل: ${formData.email}`,
+          `نوع الطلب: ${tripTypeLabels.ar[formData.partyType] || formData.partyType}`,
+          selectedProgrammeLabel ? `البرنامج: ${selectedProgrammeLabel}` : '',
           formData.message ? `التفاصيل: ${formData.message}` : '',
         ]
       : [
@@ -120,6 +149,8 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
           `Name: ${formData.name}`,
           `Phone: ${formData.phone}`,
           `Email: ${formData.email}`,
+          `Request type: ${tripTypeLabels.en[formData.partyType] || formData.partyType}`,
+          selectedProgrammeLabel ? `Programme: ${selectedProgrammeLabel}` : '',
           formData.message ? `Details: ${formData.message}` : '',
         ];
 
@@ -513,7 +544,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                           isRtl ? '' : 'uppercase tracking-wider'
                         }`}
                       >
-                        {isRtl ? 'نوع الرحلة' : 'Travel Type'}
+                        {isRtl ? 'نوع الطلب' : 'Request Type'}
                       </label>
                       <select
                         id="partyType"
@@ -522,6 +553,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                         onChange={handleInputChange}
                         className="w-full px-4 py-2.5 rounded-lg border border-neutral-200 text-sm text-neutral-900 focus:outline-hidden focus:border-[#c5a059] focus:ring-2 focus:ring-[#c5a059]/20 transition-all bg-white"
                       >
+                        <option value="umrah">{isRtl ? 'عمرة' : 'Umrah'}</option>
+                        <option value="hajj">{isRtl ? 'حج' : 'Hajj'}</option>
+                        <option value="flight">{isRtl ? 'تذاكر طيران' : 'Flight tickets'}</option>
+                        <option value="visa">{isRtl ? 'تأشيرات' : 'Visas'}</option>
                         <option value="couple">{isRtl ? 'زوجان / شهر عسل' : 'Couple / Honeymoon'}</option>
                         <option value="family">{isRtl ? 'عائلة مع أطفال' : 'Family with Children'}</option>
                         <option value="group">

@@ -6,6 +6,7 @@ import { FlightsVisasSection } from './FlightsVisasSection';
 import { TripPlannerBar } from './TripPlannerBar';
 import { ExperiencesSection } from './ExperiencesSection';
 import { AboutSection } from './AboutSection';
+import { TestimonialsSection } from './TestimonialsSection';
 import { GallerySection } from './GallerySection';
 import { FaqSection } from './FaqSection';
 import { ContactSection } from './ContactSection';
@@ -80,6 +81,7 @@ export const MainWebsite: React.FC = () => {
           selectedTravelers={selectedTravelers}
           onInquireExperience={handleInquireExperience}
         />
+        <TestimonialsSection />
         <AboutSection />
         <GallerySection />
         <FaqSection />
