@@ -94,12 +94,12 @@ export const AGENCY_INFO = {
     en: 'Hajj, Umrah, flight tickets and visas',
   },
   subtagline: {
-    ar: 'شركة سياحة في الجيزة من أكتر من 40 سنة',
-    en: 'A Giza travel company for more than 40 years',
+    ar: 'شركة سياحة فئة (أ) من أكتر من 40 سنة',
+    en: 'A Category A tourism company for more than 40 years',
   },
   aboutMission: {
-    ar: 'وايت بالاس شركة سياحة مقرها مدينة 6 أكتوبر في الجيزة، وشغلها الأساسي الحج والعمرة وتذاكر الطيران والتأشيرات. بنرتب البرنامج كامل من أول الحجز لحد العودة: التذاكر، والتأشيرة، والإقامة في مكة والمدينة، والانتقالات، ومتابعة من فريق الشركة. وبنظّم كمان رحلات للعائلات والمجموعات على حسب طلبها.',
-    en: 'White Palace is a travel company based in 6th of October, Giza, focused on Hajj, Umrah, flight tickets and visas. We arrange the whole trip from booking to return: tickets, visa, accommodation in Makkah and Madinah, transfers, and follow-up from our team. We also plan trips for families and groups on request.',
+    ar: 'وايت بالاس شركة سياحة فئة (أ)، وشغلها الأساسي الحج والعمرة وتذاكر الطيران والتأشيرات. بنرتب البرنامج كامل من أول الحجز لحد العودة: التذاكر، والتأشيرة، والإقامة في مكة والمدينة، والانتقالات، ومتابعة من فريق الشركة. وبنظّم كمان رحلات للعائلات والمجموعات على حسب طلبها.',
+    en: 'White Palace is a Category A tourism company, focused on Hajj, Umrah, flight tickets and visas. We arrange the whole trip from booking to return: tickets, visa, accommodation in Makkah and Madinah, transfers, and follow-up from our team. We also plan trips for families and groups on request.',
   },
   copyrightYear: 2026,
 };
@@ -781,8 +781,8 @@ export const FAQS = [
       en: 'What services does White Palace offer?',
     },
     a: {
-      ar: 'بنرتب الحج والعمرة (تذاكر، تأشيرة، إقامة في مكة والمدينة، وانتقالات)، وبنحجز تذاكر الطيران، ونساعد في تجهيز التأشيرات، وبنظّم رحلات على حسب الطلب للعائلات والمجموعات. الشركة في مدينة 6 أكتوبر، الجيزة، ومرخصة من وزارة السياحة رقم 476 فئة (أ).',
-      en: 'We arrange Hajj and Umrah (tickets, visa, accommodation in Makkah and Madinah, transfers), book flight tickets, help with visa paperwork, and plan custom trips for families and groups. We are based in 6th of October, Giza, licensed by the Ministry of Tourism, no. 476, category A.',
+      ar: 'بنرتب الحج والعمرة (تذاكر، تأشيرة، إقامة في مكة والمدينة، وانتقالات)، وبنحجز تذاكر الطيران، ونساعد في تجهيز التأشيرات، وبنظّم رحلات على حسب الطلب للعائلات والمجموعات. الشركة مرخصة من وزارة السياحة رقم 476 فئة (أ).',
+      en: 'We arrange Hajj and Umrah (tickets, visa, accommodation in Makkah and Madinah, transfers), book flight tickets, help with visa paperwork, and plan custom trips for families and groups. Licensed by the Ministry of Tourism, no. 476, category A.',
     },
   },
   {
@@ -827,8 +827,8 @@ export const FAQS = [
   },
   {
     q: {
-      ar: 'هل يمكننا زيارة مكتبكم في 6 أكتوبر؟',
-      en: 'Can we visit your office in 6th of October?',
+      ar: 'هل يمكننا زيارة مكتبكم؟',
+      en: 'Can we visit your office?',
     },
     a: {
       ar: 'أيوه، يسعدنا استقبالك في مكتبنا: الحي الرابع، المجاورة السادسة، عمارة 1363، مدينة 6 أكتوبر، الجيزة. مواعيد العمل من 10 الصبح لـ 7 بالليل، السبت للخميس، والجمعة إجازة. كلّمنا على 01281755591 قبل ما تيجي.',

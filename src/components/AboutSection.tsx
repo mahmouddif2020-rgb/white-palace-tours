@@ -108,7 +108,7 @@ export const AboutSection: React.FC = () => {
               } text-3xl sm:text-4xl lg:text-5xl font-bold text-neutral-900`}
               style={{ textWrap: 'balance' }}
             >
-              {isRtl ? 'شركة سياحة في الجيزة من أكتر من 40 سنة' : 'A Giza travel company for more than 40 years'}
+              {isRtl ? 'شركة سياحة فئة (أ) من أكتر من 40 سنة' : 'A Category A tourism company for more than 40 years'}
             </h2>
 
             <p className="text-base sm:text-lg text-neutral-700 leading-relaxed">

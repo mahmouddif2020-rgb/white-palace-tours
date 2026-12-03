@@ -56,7 +56,7 @@ export const Hero: React.FC<HeroProps> = ({ onExploreClick }) => {
         >
           <span>{AGENCY_INFO.name[lang]}</span>
           <span aria-hidden="true">·</span>
-          <span>{isRtl ? 'مدينة 6 أكتوبر، الجيزة' : '6th of October, Giza'}</span>
+          <span>{isRtl ? 'شركة سياحة فئة (أ)' : 'Category A tourism company'}</span>
         </div>
 
         <h1
@@ -76,8 +76,8 @@ export const Hero: React.FC<HeroProps> = ({ onExploreClick }) => {
           }`}
         >
           {isRtl
-            ? 'إحنا شركة سياحة في الجيزة من أكتر من 40 سنة. بنرتب الحج والعمرة كاملة، ونجيب تذاكر الطيران، ونساعدك في التأشيرات، ونظّم رحلات على حسب طلبك.'
-            : 'A Giza travel company for more than 40 years. We arrange complete Hajj and Umrah trips, book flight tickets, help with visas, and plan custom journeys.'}
+            ? 'إحنا شركة سياحة فئة (أ) من أكتر من 40 سنة. بنرتب الحج والعمرة كاملة، ونجيب تذاكر الطيران، ونساعدك في التأشيرات، ونظّم رحلات على حسب طلبك.'
+            : 'A Category A tourism company for more than 40 years. We arrange complete Hajj and Umrah trips, book flight tickets, help with visas, and plan custom journeys.'}
         </p>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto mb-14">

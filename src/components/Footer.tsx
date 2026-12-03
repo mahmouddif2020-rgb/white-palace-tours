@@ -35,8 +35,8 @@ export const Footer: React.FC = () => {
 
             <p className="text-xs sm:text-sm text-neutral-400 leading-relaxed max-w-sm">
               {isRtl
-                ? 'شركة سياحة في مدينة 6 أكتوبر، الجيزة. حج وعمرة وتذاكر طيران وتأشيرات، ورحلات حسب الطلب.'
-                : 'A travel company in 6th of October, Giza. Hajj, Umrah, flight tickets, visas and custom trips.'}
+                ? 'شركة سياحة فئة (أ). حج وعمرة وتذاكر طيران وتأشيرات، ورحلات حسب الطلب.'
+                : 'A Category A tourism company. Hajj, Umrah, flight tickets, visas and custom trips.'}
             </p>
 
             <div className="pt-2 flex items-center gap-3">

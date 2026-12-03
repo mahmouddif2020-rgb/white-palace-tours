@@ -40,8 +40,8 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     document.documentElement.lang = lang;
     document.documentElement.dir = isRtl ? 'rtl' : 'ltr';
     document.title = isRtl
-      ? 'وايت بالاس للسياحة | حج وعمرة وتذاكر طيران وتأشيرات — 6 أكتوبر'
-      : 'White Palace Tours | Hajj, Umrah, flight tickets and visas — 6th of October';
+      ? 'وايت بالاس للسياحة | حج وعمرة وتذاكر طيران وتأشيرات'
+      : 'White Palace Tours | Hajj, Umrah, flight tickets and visas';
   }, [lang, isRtl]);
 
   const setLang = (newLang: Language) => {

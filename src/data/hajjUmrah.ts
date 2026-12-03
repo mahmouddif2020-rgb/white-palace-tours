@@ -18,7 +18,7 @@ export const HAJJ_UMRAH_SECTION = {
     { ar: 'أكثر من 40 سنة في خدمة ضيوف الرحمن', en: 'More than 40 years serving pilgrims' },
     { ar: 'ترخيص وزارة السياحة 476 فئة (أ)', en: 'Ministry of Tourism licence 476, Category A' },
     { ar: 'مسجلة على البوابة المصرية للعمرة', en: 'Registered on the Egyptian Umrah portal' },
-    { ar: 'فرع مدينة 6 أكتوبر — الجيزة', en: '6th of October branch, Giza' },
+    { ar: 'فريق الشركة يتابع الرحلة من الحجز لحد العودة', en: 'Our team follows your trip from booking to return' },
   ],
   note: {
     ar: 'المواعيد والأسعار حسب الموسم، وكل التفاصيل تُحدَّد عند الحجز.',
