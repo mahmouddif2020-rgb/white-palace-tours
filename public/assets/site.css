@@ -1,0 +1,163 @@
+@font-face{font-family:WP2Cairo;src:url('./cairo.ttf') format('truetype');font-weight:400;font-display:swap;}
+#site-root{max-width:1280px!important;padding:0!important;background:white;color:#30283a}.w2-site{--w2-plum:#3c2455;--w2-orange:#ed711f;color:#30283a;font-family:WP2Cairo,Arial,Tahoma,sans-serif;font-size:15px;line-height:1.85}.w2-site *{box-sizing:border-box;min-width:0}.w2-site a{color:inherit;text-decoration:none}.w2-site button,.w2-site input,.w2-site select{font:inherit}.w2-site button,.w2-site a,.w2-site input,.w2-site select,.w2-site summary{outline-offset:5px}.w2-site p{margin:0 0 18px}.w2-top{background:#3c2455;color:#fff;padding:9px 6%;display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:11px}.w2-top button{border:0;background:none;color:white;padding:4px;cursor:pointer;white-space:nowrap}.w2-nav{padding:20px 6%;display:flex;gap:24px;align-items:center;justify-content:space-between}.w2-logo{display:flex;align-items:center;gap:8px;color:#3c2455;font-size:18px;font-weight:700;line-height:1.4}.w2-logo svg{width:42px;height:42px;color:#c27936;flex-shrink:0}.w2-logo small{display:block;letter-spacing:1.3px;font-size:8px;font-weight:400;margin-top:4px}.w2-navlinks,.w2-footlinks{display:flex;gap:28px;align-items:center;font-size:13px}.w2-navlinks a:hover,.w2-footlinks a:hover{text-decoration:underline}.w2-navcta{border:1px solid #ded8e4;border-radius:8px;padding:9px 17px;font-size:12px;font-weight:700;white-space:nowrap}.w2-hero{position:relative;min-height:530px;display:flex;align-items:center;overflow:hidden;background:#42414b;color:white}.w2-hero>img{position:absolute;width:100%;height:100%;object-fit:cover;inset:0;object-position:50% 58%}.w2-herooverlay{position:absolute;inset:0;background:linear-gradient(270deg,rgba(30,20,38,.88),rgba(30,20,38,.45) 53%,rgba(30,20,38,.05))}.w2-site[dir=ltr] .w2-herooverlay{background:linear-gradient(90deg,rgba(30,20,38,.88),rgba(30,20,38,.45) 53%,rgba(30,20,38,.05))}.w2-herocopy{position:relative;z-index:1;padding:70px 7% 120px;width:70%;max-width:850px}.w2-eyebrow{font-size:11px;font-weight:700;letter-spacing:1.6px;color:#b75b24;margin:0 0 18px!important}.w2-herocopy .w2-eyebrow{color:#ffc59b}.w2-herocopy h1{font-family:inherit!important;font-size:54px!important;font-weight:700!important;line-height:1.45!important;letter-spacing:-1.8px!important;color:#fff!important;margin:0 0 20px!important}.w2-herocopy header p{font-family:inherit!important;color:#f4eef8!important;font-size:17px!important;line-height:1.95!important;max-width:540px}.w2-actions{display:flex;align-items:center;gap:24px;flex-wrap:wrap}.w2-btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:12px 24px;background:#ed711f;color:#fff!important;border:0;border-radius:8px;font-weight:700;font-size:13px;cursor:pointer;transition:background .2s}.w2-btn:hover{background:#d95d0b}.w2-white-link{font-size:13px;text-decoration:underline!important;text-underline-offset:6px}.w2-herocaption{position:absolute;bottom:66px;inset-inline-start:7%;font-size:10px;color:#e5dbe7}.w2-heroindex{position:absolute;bottom:64px;inset-inline-end:7%;font-size:11px;letter-spacing:3px;color:#e7dfeb}.w2-requestwrap{position:relative;z-index:2;margin:-40px 6% 0}.w2-request{background:#fff;border:1px solid #e9e3eb;border-radius:18px;padding:28px 32px;box-shadow:0 15px 40px #3b245512}.w2-request h2{font-size:24px;line-height:1.4;margin:0 0 10px}.w2-request>.w2-eyebrow{margin-bottom:8px!important}.w2-request>p{color:#756a7b;font-size:12px;margin-bottom:20px;max-width:740px}.w2-tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid #eae4ed;padding-bottom:14px;margin-bottom:20px}.w2-tabs button{border:0;background:#f6f3f8;color:#64546e;padding:9px 19px;min-height:44px;border-radius:7px;cursor:pointer;font-size:12px}.w2-tabs button[aria-selected=true]{color:white;background:#3c2455}.w2-fields{display:grid;grid-template-columns:1.7fr 1.2fr .7fr auto;align-items:end;gap:14px}.w2-fields label{display:block;font-size:11px;color:#6d6277}.w2-fields input,.w2-fields select{display:block;width:100%;border:1px solid #e0d9e5;border-radius:7px;padding:10px 12px;height:48px;background:#fff;color:#30283a;font-size:12px;margin-top:7px}.w2-fields input::placeholder{color:#a095a7}.w2-summary{padding:20px;background:#f7f5f9;border-radius:10px;margin-top:20px}.w2-summary h3{font-size:16px;margin:0 0 10px}.w2-summary pre{font:inherit;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}.w2-summary small{display:block;margin-top:15px;font-size:11px;color:#776c7f}.w2-green{background:#12865b}.w2-green:hover{background:#086b46}.w2-plum{background:#3c2455}.w2-error{color:#b3261e;font-size:12px;margin-top:12px!important}.w2-section{padding:76px 7%}.w2-sectionhead{max-width:720px;margin-bottom:34px}.w2-site h2,.w2-site .wp-group-heading{font-family:inherit!important;font-size:32px!important;font-weight:700!important;line-height:1.6!important;letter-spacing:-.7px!important;color:inherit}.w2-sectionhead p,.w2-about p{color:#796c82;max-width:650px}.w2-site h3{line-height:1.6}.w2-servicegrid{display:grid;grid-template-columns:repeat(4,1fr);gap:0 28px}.w2-service{padding:25px 0;border-top:1px solid #e6e0e9;display:flex;flex-direction:column;align-items:flex-start}.w2-service>span{color:#b4632b;font-size:11px;letter-spacing:2px}.w2-service h3{font-size:17px;margin:14px 0 10px}.w2-service p{font-size:12px;color:#7a6e83;line-height:1.9;margin-bottom:20px}.w2-service a{font-size:11px!important;color:#805031!important;margin-top:auto}.w2-dest{background:#faf8fb}.w2-destgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.w2-destcard{background:white;border-radius:14px;overflow:hidden;border:1px solid #ece5ef}.w2-destcard>img{height:230px;width:100%;object-fit:cover;display:block}.w2-destcard:nth-child(2)>img{object-position:50% 35%}.w2-destcard>div{padding:23px}.w2-destcard small{color:#ac622f;font-size:11px}.w2-destcard h3{font-size:20px;margin:9px 0 12px;line-height:1.7}.w2-destcard p{font-size:11px;color:#7b6e85}.w2-destcard a{font-size:12px!important;color:#59356e!important}.w2-egypt{margin-top:28px;padding:28px;border:1px solid #e3dbe7;border-radius:12px;display:flex;align-items:center;gap:30px;justify-content:space-between}.w2-egypt h3{margin:0 0 7px;font-size:19px}.w2-egypt p{font-size:12px;color:#796b81;margin:0;max-width:650px}.w2-egypt .w2-btn{flex-shrink:0}.w2-about{display:grid;grid-template-columns:1.1fr 1fr;gap:70px}.w2-aboutword{font-size:68px;font-weight:700;color:#e7e0ec;letter-spacing:-4px;line-height:1;margin-top:28px;direction:ltr;text-align:start}.w2-aboutword span{display:block;font-size:9px;color:#b7a4c5;letter-spacing:3px;margin-top:12px}.w2-reasons>div{display:flex;gap:22px;border-bottom:1px solid #e9e3ec;padding:24px 0}.w2-reasons>div:first-child{padding-top:0}.w2-reasons>div>span{font-size:14px;color:#ac713d}.w2-reasons h3{font-size:18px;margin:0 0 9px}.w2-reasons p{font-size:13px;margin:0}.w2-honeymoon{margin:0 6%;background:#3c2455;border-radius:16px;display:grid;grid-template-columns:1fr 1fr;color:white;overflow:hidden}.w2-honeymoon>img{width:100%;height:100%;max-height:480px;object-fit:cover;object-position:center 40%;display:block}.w2-honeymoon>div{padding:48px 38px}.w2-honeymoon .w2-eyebrow{color:#ffc49a}.w2-honeymoon p{color:#e4d8ed;font-size:14px}.w2-honeymoon small{display:block;font-size:9px;color:#baa5ca;margin-top:22px}.w2-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:32px}.w2-steps>div{border-top:1px solid #dfd6e5;padding-top:22px}.w2-steps span{font-size:24px;color:#c27b40;direction:ltr}.w2-steps h3{font-size:16px;margin:15px 0 10px}.w2-steps p{font-size:12px;color:#796d81}.w2-faq{background:#faf8fb;padding-top:50px;padding-bottom:50px}.w2-site details{border-bottom:1px solid #e5dfe9}.w2-site summary{padding:18px 0;cursor:pointer;font-size:14px;font-weight:600;min-height:50px}.w2-site details p{font-size:12px;line-height:1.9;color:#776a80;padding-bottom:12px}.w2-contact{display:grid;grid-template-columns:1fr 1fr;gap:80px}.w2-contact h2{font-size:38px!important}.w2-contact>div>p,.w2-contact .wp-group p{color:#7d7185}.w2-phone{margin-top:24px}.w2-phone small{display:block;color:#907e9e;font-size:10px}.w2-phone>a{font-size:26px;font-weight:600;color:#3c2455;display:inline-block;letter-spacing:.5px}.w2-branches{border-inline-start:1px solid #e6dfea;padding-inline-start:36px}.w2-branches h3{font-size:17px;margin:0 0 10px}.w2-branches h3:not(:first-of-type){margin-top:28px}.w2-branches p{font-size:12px;color:#786b81}.w2-branches a{font-size:12px!important;color:#965c2d!important}.w2-footer{padding:40px 7% 26px;background:#f4f0f6}.w2-footlinks{flex-wrap:wrap;margin:24px 0 30px;gap:22px}.w2-footer summary{font-size:11px}.w2-credit{color:#9a8ba4;font-size:10px;margin:25px 0 14px!important}.w2-footer>footer,.w2-footer .wp-closing{font-size:10px!important;color:#9a8ba4!important;border-top:1px solid #e3d9ea;padding-top:14px}.w2-site:has(.w2-top button):not([dir=rtl]){}.w2-site:lang(en) .w2-herocopy h1{line-height:1.15!important;max-width:500px}.w2-site:lang(en) .w2-servicegrid{line-height:1.65}@media(max-width:900px){.w2-navlinks{gap:16px}.w2-nav{gap:12px}.w2-logo{font-size:15px}.w2-fields{grid-template-columns:1.5fr 1fr 1fr}.w2-fields>.w2-btn{grid-column:1/-1;justify-self:start}.w2-servicegrid{grid-template-columns:repeat(2,1fr)}.w2-about{gap:35px}.w2-steps{grid-template-columns:repeat(2,1fr)}.w2-destcard>div{padding:17px}.w2-destcard h3{font-size:17px}.w2-contact{gap:35px}.w2-egypt{flex-direction:column;align-items:start}}@media(max-width:600px){.w2-top{padding:9px 5%;font-size:9px;gap:10px}.w2-top button{font-size:10px;min-height:30px}.w2-nav{padding:16px 5%;flex-wrap:wrap;gap:16px}.w2-logo{font-size:15px}.w2-logo svg{width:34px;height:34px}.w2-logo small{font-size:7px;letter-spacing:1px}.w2-navcta{margin-inline-start:auto;padding:8px 11px;font-size:10px}.w2-navlinks{order:3;justify-content:space-between;width:100%;gap:10px;font-size:11px;border-top:1px solid #eee7f0;padding-top:11px}.w2-hero{min-height:520px;align-items:flex-start}.w2-hero>img{object-position:44% center}.w2-herooverlay{background:linear-gradient(0deg,rgba(31,20,40,.95),rgba(31,20,40,.38) 75%)}.w2-herocopy{padding:64px 7% 115px;width:100%}.w2-herocopy h1{font-size:38px!important;letter-spacing:-1px!important;line-height:1.55!important}.w2-herocopy header p{font-size:14px!important;line-height:2!important}.w2-eyebrow{font-size:10px;letter-spacing:1px}.w2-actions{gap:18px}.w2-btn{font-size:12px;padding:12px 19px;min-height:46px}.w2-white-link{font-size:11px}.w2-herocaption{bottom:65px;font-size:8px;max-width:70%}.w2-heroindex{font-size:9px;bottom:64px}.w2-requestwrap{margin:-38px 5% 0}.w2-request{padding:22px 18px;border-radius:13px}.w2-request h2{font-size:23px!important}.w2-request>p{font-size:11px}.w2-tabs{gap:5px}.w2-tabs button{font-size:10px;padding:8px 10px;min-height:44px;flex:1;white-space:nowrap}.w2-fields{grid-template-columns:1.3fr .7fr;gap:13px}.w2-fields label:first-child{grid-column:1/-1}.w2-fields>.w2-btn{width:100%;justify-self:stretch}.w2-fields input,.w2-fields select{font-size:12px;padding:10px 8px}.w2-section{padding:52px 7%}.w2-site h2,.w2-site .wp-group-heading{font-size:26px!important;line-height:1.65!important;letter-spacing:-.5px!important}.w2-sectionhead{margin-bottom:24px}.w2-sectionhead p,.w2-about p{font-size:12px;line-height:1.95}.w2-servicegrid{gap:0 22px}.w2-service{padding:22px 0}.w2-service h3{font-size:15px;margin-top:10px}.w2-service p{font-size:11px}.w2-service a{font-size:10px!important}.w2-destgrid{grid-template-columns:1fr;gap:22px}.w2-destcard>img{height:215px}.w2-destcard>div{padding:22px}.w2-destcard h3{font-size:21px}.w2-destcard p{font-size:12px}.w2-egypt{padding:22px;margin-top:24px;gap:20px}.w2-egypt h3{font-size:18px}.w2-egypt .w2-btn{font-size:11px;width:100%}.w2-about{grid-template-columns:1fr;gap:32px}.w2-aboutword{font-size:56px;margin-top:22px}.w2-reasons>div{gap:18px;padding:20px 0}.w2-reasons h3{font-size:16px}.w2-reasons p{font-size:12px}.w2-honeymoon{margin:0 5%;grid-template-columns:1fr}.w2-honeymoon>img{height:265px;object-position:center 38%}.w2-honeymoon>div{padding:28px 24px}.w2-honeymoon p{font-size:13px}.w2-honeymoon small{font-size:9px}.w2-steps{gap:22px 20px;margin-top:25px}.w2-steps h3{font-size:14px}.w2-steps p{font-size:11px}.w2-steps span{font-size:22px}.w2-site summary{font-size:13px;padding:17px 0}.w2-site details p{font-size:12px}.w2-contact{grid-template-columns:1fr;gap:36px}.w2-contact h2{font-size:30px!important}.w2-contact p{font-size:13px}.w2-phone>a{font-size:26px}.w2-branches{padding:28px 0 0;border-inline-start:0;border-top:1px solid #e5dfea}.w2-footer{padding:30px 7% 22px}.w2-footlinks{font-size:11px;gap:20px}.w2-footer summary{font-size:11px}.w2-site:lang(en) .w2-herocopy h1{font-size:39px!important;line-height:1.18!important}.w2-site:lang(en) .w2-tabs button{padding:8px 6px;font-size:9px}.w2-site:lang(en) .w2-service h3{font-size:15px}.w2-site:lang(en) .w2-servicegrid{gap:0 18px}}@media(max-width:350px){.w2-hero{min-height:545px}.w2-logo{font-size:13px}.w2-navcta{font-size:9px;padding:8px}.w2-servicegrid{grid-template-columns:1fr}.w2-service p{font-size:12px}.w2-tabs button{padding:8px 7px;font-size:9px}.w2-request{padding:22px 14px}.w2-steps{grid-template-columns:1fr}.w2-site:lang(en) .w2-tabs{gap:4px}.w2-site:lang(en) .w2-tabs button{font-size:9px;padding:8px}.w2-site:lang(en) .w2-herocopy h1{font-size:35px!important}}
+
+.w3-business{display:flex;align-items:center;justify-content:space-between;gap:36px;background:#f3edf6}.w3-business>div{max-width:740px}.w3-business p{color:#796c82;font-size:14px}.w3-business>a{flex-shrink:0}.w3-mission{border-inline-start:3px solid #ed711f;padding-inline-start:18px;margin-top:22px}.w3-mission h3{font-size:17px;margin:0 0 10px}.w3-mission p{font-size:13px;margin:0}@media(max-width:600px){.w3-business{display:block}.w3-business>a{margin-top:14px}.w3-business p{font-size:12px}}
+
+.w3-logoimage{width:48px;height:58px;object-fit:contain;flex-shrink:0}.w3-license{position:absolute;bottom:91px;inset-inline-start:7%;font-size:11px;color:white;border:1px solid #ffffff50;padding:5px 12px;border-radius:4px}.w2-logo:has(.w3-logoimage){gap:12px}@media(max-width:600px){.w3-logoimage{width:36px;height:46px}.w3-license{bottom:92px;font-size:9px}}
+.w2-reasons>div>span{flex-shrink:0;white-space:nowrap;min-width:22px;direction:ltr}
+
+/* Service photography and pilgrimage motion */
+.w2-servicegrid{grid-template-columns:repeat(4,1fr);gap:24px}.w2-service{padding:0;border:1px solid #e9e2ed;border-radius:12px;overflow:hidden;background:white;display:flex;align-items:stretch}.w4-serviceimage{width:100%;height:175px;overflow:hidden;flex-shrink:0}.w4-serviceimage img{width:100%;height:100%;object-fit:cover;display:block}.w2-service:nth-child(2) .w4-serviceimage img{object-position:50% 66%}.w4-servicecopy{padding:22px;display:flex;flex-direction:column;align-items:flex-start;flex:1}.w4-servicecopy>span{color:#b4632b;font-size:11px;letter-spacing:2px}.w2-service h3{margin:9px 0 10px}.w2-service p{margin-bottom:20px}.w4-pilgrimage{display:grid;grid-template-columns:1.1fr 1fr;background:#3c2455;color:white;border-radius:16px;overflow:hidden;margin:0 0 34px}.w4-sacredimages{position:relative;min-height:395px;overflow:hidden;background:#293544}.w4-sacredphoto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;animation:w4-drift 16s ease-in-out infinite alternate;object-position:50% 65%}.w4-first{animation-name:w4-first}.w4-second{animation-name:w4-second;object-position:center}.w4-motion{position:absolute;bottom:18px;inset-inline-end:18px;z-index:2;background:#251832db;border:1px solid #ffffff70;color:#fff;border-radius:5px;padding:7px 11px;font-size:10px!important;cursor:pointer}.w4-place{position:absolute;top:20px;inset-inline-start:20px;background:#251832c9;color:white;font-size:10px;padding:6px 12px;border-radius:4px}.w4-sacredimages[data-paused=true] img{animation-play-state:paused}.w4-sacredcopy{padding:40px 34px}.w4-sacredcopy h2{margin:0 0 16px}.w4-sacredcopy p{color:#e8dced;font-size:14px}.w4-sacredcopy .w2-eyebrow{color:#ffc49a}.w4-sacredcopy small{display:block;font-size:10px;line-height:1.8;color:#c7b6d3;margin-top:18px}@keyframes w4-first{0%,35%{opacity:1;transform:scale(1)}50%,85%{opacity:0;transform:scale(1.07)}100%{opacity:1;transform:scale(1)}}@keyframes w4-second{0%,35%{opacity:0;transform:scale(1.08)}50%,85%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.08)}}@media(max-width:1000px){.w2-servicegrid{grid-template-columns:repeat(2,1fr)}.w4-sacredcopy{padding:30px 26px}}@media(max-width:600px){.w2-servicegrid{grid-template-columns:1fr;gap:22px}.w4-serviceimage{height:205px}.w4-servicecopy{padding:22px}.w2-service h3{font-size:20px}.w2-service p{font-size:13px}.w2-service a{font-size:12px!important}.w4-pilgrimage{grid-template-columns:1fr}.w4-sacredimages{min-height:300px}.w4-sacredcopy{padding:28px 24px}.w4-sacredcopy p{font-size:13px}.w4-sacredcopy small{font-size:9px}}@media(prefers-reduced-motion:reduce){.w4-sacredphoto{animation:none!important;transform:none!important}.w4-second{opacity:0}.w4-motion{display:none}}
+
+/* Service-specific enquiry forms */
+.w5-request{max-width:1100px}.w5-formhead{padding:16px 0 20px;border-top:1px solid #eee6f2;margin-top:16px}.w5-formhead h3{font-size:19px;margin:0 0 5px;color:#3c2455}.w5-formhead p{margin:0 0 6px;font-size:13px}.w5-formhead small,.w5-submit small{font-size:11px;color:#73677e}.w5-fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px;align-items:start}.w5-fields label{min-width:0;font-size:12px}.w5-fields input,.w5-fields select,.w5-fields textarea{box-sizing:border-box;width:100%;min-width:0;height:44px;padding:9px 10px;border:1px solid #ded3e6;border-radius:6px;color:#33263f;background:white;font:inherit}.w5-fields textarea{height:76px;resize:vertical}.w5-fields .w5-wide{grid-column:1/-1}.w5-submit{display:flex;align-items:center;gap:18px;margin-top:20px}.w5-request .w2-tabs button{min-height:40px}.w5-request .w2-tabs button:focus-visible{outline:2px solid #f57a16;outline-offset:3px}.w5-request .w2-summary pre{white-space:pre-wrap;overflow-wrap:anywhere}.w5-request .w2-error{color:#a32a26;font-size:13px}
+@media(max-width:1000px){.w5-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.w5-fields{grid-template-columns:1fr;gap:15px}.w5-submit{flex-direction:column;align-items:stretch;gap:9px}.w5-submit small{text-align:center}.w5-request .w2-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.w5-request .w2-tabs button{padding:8px 4px;font-size:10px}.w5-formhead p{font-size:12px}}
+
+.w5-herophotos{position:absolute;inset:0;overflow:hidden}.w2-hero .w5-heroimage{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:w5-hero0 27s ease-in-out infinite;object-position:50% 53%}.w2-hero .w5-slide1{animation-name:w5-hero1;object-position:50% 67%}.w2-hero .w5-slide2{animation-name:w5-hero2;object-position:50% 45%}.w5-herophotos[data-paused=true] img{animation-play-state:paused}.w5-heropause{position:absolute;top:20px;inset-inline-end:25px;z-index:3;background:#251832d9;border:1px solid #ffffff70;color:white;border-radius:5px;padding:8px 12px;font-size:11px;cursor:pointer}.w2-herocaption{max-width:55%}
+@keyframes w5-hero0{0%,25%{opacity:1;transform:scale(1)}33%,91%{opacity:0;transform:scale(1.06)}100%{opacity:1;transform:scale(1)}}@keyframes w5-hero1{0%,25%,66%,100%{opacity:0;transform:scale(1.06)}33%,58%{opacity:1;transform:scale(1)}}@keyframes w5-hero2{0%,58%,100%{opacity:0;transform:scale(1.06)}66%,91%{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.w2-hero .w5-heroimage{animation:none!important;transform:none!important}.w2-hero .w5-slide1,.w2-hero .w5-slide2{opacity:0}.w5-heropause{display:none}}
+
+/* Visible contact paths without covering content */
+.w6-help{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:22px;background:#f6f1f9;border:1px solid #e5dbea;border-inline-start:4px solid #ed7414;border-radius:10px;padding:22px 24px;margin-top:32px;color:#3c2455}.w6-help strong{display:block;font-size:19px;line-height:1.5}.w6-help span{display:block;font-size:12px;color:#756581;margin-top:4px}.w6-options{display:flex;gap:10px;flex-shrink:0}.w6-call,.w6-whatsapp{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;border-radius:7px;font-size:13px!important;font-weight:700;text-decoration:none!important;box-sizing:border-box;line-height:1.5!important}.w6-call{background:#3c2455!important;color:white!important}.w6-whatsapp{background:#087f5b!important;color:white!important}.w6-call:hover{background:#533170!important}.w6-whatsapp:hover{background:#066849!important}.w6-help a:focus-visible,.w6-dock a:focus-visible{outline:3px solid #f48a2e;outline-offset:3px}.w6-dock{position:fixed;z-index:50;bottom:20px;inset-inline-end:20px;display:flex;align-items:center;gap:8px;padding:9px 10px 9px 15px;background:white;color:#3c2455;border:1px solid #ded1e6;border-radius:12px;box-shadow:0 5px 24px #27133430;max-width:calc(100vw - 40px);box-sizing:border-box}.w6-dock strong{font-size:13px;white-space:nowrap;margin-inline-end:4px}.w6-dock a{padding:8px 14px}.w2-site{padding-bottom:100px}.w2-requestwrap>.w6-help{max-width:1100px;margin:18px auto 0}.w2-honeymoon>.w6-help{margin:0;border-radius:0;border-width:0;grid-column:1/-1}.w3-business>.w6-help{flex-basis:100%;width:100%;box-sizing:border-box}.w3-business{flex-wrap:wrap}
+@media(max-width:600px){.w6-help{flex-direction:column;align-items:stretch;gap:15px;padding:20px;margin-top:25px}.w6-help strong{font-size:18px}.w6-options{display:grid;grid-template-columns:1fr 1fr}.w6-call,.w6-whatsapp{font-size:12px!important;padding:10px 12px}.w6-dock{bottom:max(10px,env(safe-area-inset-bottom));inset-inline:10px;max-width:none;justify-content:space-between;padding:8px;border-radius:10px;gap:7px}.w6-dock strong{font-size:12px;padding-inline:4px}.w6-dock a{flex:1;padding:8px}.w2-site{padding-bottom:100px}.w2-requestwrap>.w6-help{margin-top:16px}.w2-honeymoon>.w6-help{margin:0}.w2-herocaption{bottom:27px}}
+
+.w6-herocall{background:white!important;color:#3c2455!important;border:1px solid white}.w2-herocopy .w2-actions{flex-wrap:wrap}.w2-hero{min-height:590px}@media(max-width:600px){.w2-hero{min-height:660px}.w2-herocopy .w2-actions{gap:10px}.w6-herocall{min-height:46px}.w2-herocaption{max-width:80%}}
+
+
+.w2-top{justify-content:flex-end}
+
+/* Selected satin logo, original backed up in logo-original-backup.png. */
+.w7-logoimage{display:block;width:190px;height:82px;object-fit:contain;flex-shrink:0}
+.w2-logo.w7-logomotion{position:relative;overflow:hidden;isolation:isolate}
+.w7-logomotion:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#fff7 50%,transparent 65%);transform:translateX(-130%);animation:w7-satin 4.8s ease-in-out 1 both;pointer-events:none}
+@keyframes w7-satin{0%,12%{transform:translateX(-130%)}88%,100%{transform:translateX(130%)}}
+@media(max-width:600px){.w7-logoimage{width:146px;height:64px}.w2-logo:has(.w7-logoimage){gap:0}}
+@media(prefers-reduced-motion:reduce){.w7-logomotion:after{display:none;animation:none}}
+
+/* ==========================================================================
+   www.whitepalacetours.com — responsive layout fixes (29 Nov 2026)
+   Append to the end of /assets/site.css (it overrides the rules above it).
+   Layout only: no changes to colours, fonts, images, copy or section order.
+   ========================================================================== */
+
+/* ---- Issue 2: browser default body margin + minimal reset -----------------
+   Removes the 8px body margin so the hero, dark sections and footer reach the
+   screen edges, and stops padding from adding to declared widths. */
+html,
+body { margin: 0; padding: 0; }
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+/* ---- Issue 3: one horizontal gutter for the whole page --------------------
+   Replaces the mixed 5% / 6% / 7% / 18px paddings. 5vw keeps the current
+   desktop feel (~64px at 1280, ~72px at 1440), caps at 90px on wide screens
+   and floors at 16px on small phones. */
+:root { --wp-gutter: clamp(16px, 5vw, 90px); }
+
+/* ---- Issue 1: centre every max-width container ----------------------------
+   margin-inline is logical, so one rule centres both the RTL Arabic page and
+   the LTR English one. #site-root keeps its 1280px max-width. */
+#site-root { margin-inline: auto; }
+.w5-request { margin-inline: auto; }
+.w2-requestwrap > .w6-help { margin-inline: auto; }
+
+/* ---- Issue 3: apply the gutter to every horizontal band -------------------
+   Top bar, header, sections, hero copy, enquiry block, honeymoon card and
+   footer now start and end on the same vertical line. */
+.w2-top { padding-inline: var(--wp-gutter); }
+.w2-nav { padding-inline: var(--wp-gutter); }
+.w2-section { padding-inline: var(--wp-gutter); }
+.w2-footer { padding-inline: var(--wp-gutter); }
+.w2-herocopy { padding-inline: var(--wp-gutter); }
+.w2-requestwrap { margin-inline: var(--wp-gutter); }
+.w2-honeymoon { margin-inline: var(--wp-gutter); }
+
+/* ---- Issue 3: floating hero labels follow the same edge ------------------- */
+.w2-herocaption { inset-inline-start: var(--wp-gutter); }
+.w2-heroindex { inset-inline-end: var(--wp-gutter); }
+.w5-heropause { inset-inline-end: var(--wp-gutter); }
+.w3-license { inset-inline-start: var(--wp-gutter); }
+
+/* ==========================================================================
+   Small screens (≤600px)
+   ========================================================================== */
+@media (max-width: 600px) {
+
+  /* ---- Issue 4: nothing under 12px, body/helper text 14px,
+     form fields 16px (16px stops iOS zooming when a field is focused) ------ */
+  .w2-top { font-size: 12px; }
+  .w2-top button { font-size: 12px; }
+  .w2-logo small { font-size: 12px; letter-spacing: .5px; }
+  .w2-navlinks { font-size: 13px; }
+  .w2-navcta { font-size: 12px; }
+  .w2-eyebrow,
+  .w2-herocopy .w2-eyebrow { font-size: 12px; letter-spacing: .6px; }
+  .w2-white-link { font-size: 13px; }
+  .w2-herocaption { font-size: 12px; max-width: 78%; }
+  .w2-heroindex { font-size: 12px; }
+  .w3-license { font-size: 12px; }
+  .w2-request > p { font-size: 14px; }
+  .w5-formhead small,
+  .w5-submit small { font-size: 12px; }
+  .w2-tabs button { font-size: 12px; }
+  .w5-request .w2-tabs button { font-size: 12px; }
+  .w2-site:lang(en) .w2-tabs button { font-size: 12px; }
+  .w2-fields label,
+  .w5-fields label { font-size: 12px; }
+  .w2-fields input,
+  .w2-fields select,
+  .w5-fields input,
+  .w5-fields select,
+  .w5-fields textarea { font-size: 16px; }
+  .w2-service > span,
+  .w4-servicecopy > span { font-size: 12px; }
+  .w2-service p { font-size: 14px; }
+  .w2-service a { font-size: 13px !important; }
+  .w2-destcard small { font-size: 12px; }
+  .w2-destcard a { font-size: 13px !important; }
+  .w2-steps p { font-size: 14px; }
+  .w2-egypt .w2-btn { font-size: 13px; }
+  .w2-summary small { font-size: 12px; }
+  .w2-honeymoon small { font-size: 12px; }
+  .w4-sacredcopy small { font-size: 12px; }
+  .w4-place { font-size: 12px; }
+  .w4-motion { font-size: 12px !important; }
+  .w5-heropause { font-size: 12px; }
+  .w2-aboutword span { font-size: 12px; letter-spacing: 2px; }
+  .w2-phone small { font-size: 12px; }
+  .w2-branches a { font-size: 13px !important; }
+  .w2-footlinks { font-size: 13px; }
+  .w2-footer summary { font-size: 12px; }
+  .w2-credit { font-size: 12px; }
+  .w2-footer > footer,
+  .w2-footer .wp-closing { font-size: 12px !important; }
+  .w6-help span { font-size: 12px; }
+  .w6-call,
+  .w6-whatsapp { font-size: 13px !important; }
+
+  /* ---- Issue 5: every link and button is at least 44px tall ---------------
+     inline-flex + align-items keeps the label vertically centred; nav and
+     tab labels are centred horizontally too. */
+  .w2-top button,
+  .w2-navcta,
+  .w2-navlinks a,
+  .w2-white-link,
+  .wp-link,
+  .w2-service a,
+  .w2-destcard a,
+  .w2-branches a,
+  .w2-footlinks a,
+  .w4-motion,
+  .w5-heropause,
+  .w2-tabs button { display: inline-flex; align-items: center; min-height: 44px; }
+  .w2-navlinks a { justify-content: center; }
+  .w2-tabs button { justify-content: center; }
+  .w5-request .w2-tabs button { min-height: 44px; }
+
+  /* ---- Issue 6: the fixed bottom dock never covers content ----------------
+     Dock is 62px tall sitting 10px above the bottom edge, plus the iPhone
+     home-indicator inset; the page reserves that space. */
+  .w2-site { padding-bottom: calc(62px + env(safe-area-inset-bottom) + 24px); }
+  .w6-dock { bottom: 10px; padding-bottom: calc(8px + env(safe-area-inset-bottom)); }
+}
