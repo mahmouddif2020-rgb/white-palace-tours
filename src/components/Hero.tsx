@@ -1,6 +1,6 @@
 import React from 'react';
 import { ArrowRight, Compass, ShieldCheck, BadgeCheck, MessageCircle } from 'lucide-react';
-import heroImg from '../assets/images/hero_uae_luxury_oasis_1792086229711.jpg';
+import heroImg from '../assets/images/haram-hero-2026.jpg';
 import { AGENCY_INFO } from '../data/travelData';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -40,12 +40,12 @@ export const Hero: React.FC<HeroProps> = ({ onExploreClick }) => {
       <div className="absolute inset-0 z-0">
         <img
           src={heroImg}
-          alt={isRtl ? 'واحة فاخرة بمسبح هادئ يطل على الكثبان الرملية عند الغسق' : 'Luxury desert oasis at twilight'}
+          alt={isRtl ? 'الكعبة المشرفة في الحرم المكي وسط المعتمرين' : 'The Kaaba in the Grand Mosque in Makkah, surrounded by pilgrims'}
           referrerPolicy="no-referrer"
-          className="w-full h-full object-cover object-center transform scale-105 animate-in fade-in zoom-in-95 duration-1000 ease-out"
+          className="w-full h-full object-cover object-[center_22%] transform scale-105 brightness-[0.92] animate-in fade-in zoom-in-95 duration-1000 ease-out"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-neutral-950 via-neutral-950/55 to-black/55" />
-        <div className="absolute inset-0 bg-neutral-950/20" />
+        <div className="absolute inset-0 bg-gradient-to-t from-neutral-950/85 via-neutral-950/50 to-neutral-950/55" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(3,10,8,0.55)_0%,rgba(3,10,8,0.28)_45%,rgba(3,10,8,0)_72%)]" />
       </div>
 
       <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-28 text-center flex flex-col items-center">
