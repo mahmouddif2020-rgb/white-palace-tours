@@ -1,5 +1,5 @@
 import React from 'react';
-import { Phone, Mail, MapPin, MessageCircle, ArrowUp } from 'lucide-react';
+import { Phone, Mail, MapPin, MessageCircle, ArrowUp, Facebook } from 'lucide-react';
 import { AGENCY_INFO } from '../data/travelData';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -48,6 +48,16 @@ export const Footer: React.FC = () => {
                 title={isRtl ? 'واتساب' : 'WhatsApp'}
               >
                 <MessageCircle className="w-4 h-4 text-emerald-400" />
+              </a>
+              <a
+                href="https://www.facebook.com/whitepalaceegy/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-9 h-9 rounded-lg bg-neutral-900 hover:bg-neutral-800 text-neutral-300 hover:text-white flex items-center justify-center border border-neutral-800 transition-colors"
+                title={isRtl ? 'فيسبوك' : 'Facebook'}
+                aria-label={isRtl ? 'صفحة فيسبوك' : 'Facebook page'}
+              >
+                <Facebook className="w-4 h-4 text-[#8ab4f8]" />
               </a>
               <a
                 href={`tel:${AGENCY_INFO.phone}`}

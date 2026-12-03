@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Navbar } from './Navbar';
 import { Hero } from './Hero';
 import { HajjUmrahSection } from './HajjUmrahSection';
+import { ProgrammesSection } from './ProgrammesSection';
 import { FlightsVisasSection } from './FlightsVisasSection';
 import { TripPlannerBar } from './TripPlannerBar';
 import { ExperiencesSection } from './ExperiencesSection';
@@ -66,6 +67,7 @@ export const MainWebsite: React.FC = () => {
       <main className="flex-1">
         <Hero onExploreClick={scrollToExperiences} />
         <HajjUmrahSection />
+        <ProgrammesSection />
         <FlightsVisasSection />
         <TripPlannerBar
           selectedCategory={selectedCategory}

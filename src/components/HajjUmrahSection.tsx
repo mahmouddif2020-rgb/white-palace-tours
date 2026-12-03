@@ -111,6 +111,16 @@ export const HajjUmrahSection: React.FC = () => {
           })}
         </div>
 
+        {/* Link to dated programmes */}
+        <div className="mb-12 text-center">
+          <a
+            href="#programmes"
+            className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#c5a059]/50 px-5 py-2.5 text-sm font-semibold text-[#dac9ac] transition-colors hover:bg-[#c5a059]/10"
+          >
+            {isRtl ? 'شوف البرامج المتاحة بالتواريخ' : 'See the available programmes and dates'}
+          </a>
+        </div>
+
         {/* Program levels + pricing note */}
         <div className="mt-12 rounded-xl border border-[#c5a059]/25 bg-white/[0.04] p-6 sm:p-8">
           <h3 className={`${isRtl ? 'font-cairo' : 'font-serif'} text-xl font-bold mb-2`}>
