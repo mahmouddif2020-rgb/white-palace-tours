@@ -82,7 +82,7 @@ export const Footer: React.FC = () => {
                 </a>
               </li>
               <li>
-                <a href="#about" className="hover:text-white transition-colors">
+                <a href="#hajj-umrah" className="hover:text-white transition-colors">
                   {isRtl ? 'عن وايت بالاس' : 'About White Palace'}
                 </a>
               </li>

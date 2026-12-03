@@ -22,6 +22,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onPlanTripClick }) => {
 
   const navLinks = [
     { href: '#experiences', label: isRtl ? 'الرحلات والتجارب' : 'Experiences' },
+    { href: '#hajj-umrah', label: isRtl ? 'الحج والعمرة' : 'Hajj & Umrah' },
     { href: '#about', label: isRtl ? 'من نحن' : 'About' },
     { href: '#gallery', label: isRtl ? 'معرض الصور' : 'Photo Gallery' },
     { href: '#blog', label: isRtl ? 'المدونة' : 'Journal' },
