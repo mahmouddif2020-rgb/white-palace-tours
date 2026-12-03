@@ -1,21 +1,14 @@
-/**
- * @license
- * SPDX-License-Identifier: Apache-2.0
- */
-
 import React, { useState } from 'react';
 import { Navbar } from './Navbar';
 import { Hero } from './Hero';
+import { HajjUmrahSection } from './HajjUmrahSection';
+import { FlightsVisasSection } from './FlightsVisasSection';
 import { TripPlannerBar } from './TripPlannerBar';
 import { ExperiencesSection } from './ExperiencesSection';
-import { HajjUmrahSection } from './HajjUmrahSection';
 import { AboutSection } from './AboutSection';
 import { GallerySection } from './GallerySection';
-import { TestimonialsSection } from './TestimonialsSection';
-import { BlogSection } from './BlogSection';
 import { FaqSection } from './FaqSection';
 import { ContactSection } from './ContactSection';
-import { NewsletterSection } from './NewsletterSection';
 import { Footer } from './Footer';
 import { EXPERIENCES } from '../data/travelData';
 import { useLanguage } from '../context/LanguageContext';
@@ -70,10 +63,9 @@ export const MainWebsite: React.FC = () => {
     >
       <Navbar onPlanTripClick={scrollToContact} />
       <main className="flex-1">
-        <Hero
-          onPlanTripClick={scrollToContact}
-          onExploreClick={scrollToExperiences}
-        />
+        <Hero onExploreClick={scrollToExperiences} />
+        <HajjUmrahSection />
+        <FlightsVisasSection />
         <TripPlannerBar
           selectedCategory={selectedCategory}
           onSelectCategory={setSelectedCategory}
@@ -88,17 +80,13 @@ export const MainWebsite: React.FC = () => {
           selectedTravelers={selectedTravelers}
           onInquireExperience={handleInquireExperience}
         />
-        <HajjUmrahSection />
         <AboutSection />
         <GallerySection />
-        <TestimonialsSection />
-        <BlogSection />
         <FaqSection />
         <ContactSection
           inquiryPackageId={inquiryPackageId}
           onClearInquiryPackage={() => setInquiryPackageId('')}
         />
-        <NewsletterSection />
       </main>
       <Footer />
     </div>

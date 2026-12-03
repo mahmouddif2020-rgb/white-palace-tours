@@ -1,5 +1,5 @@
 import React from 'react';
-import { Shield, Sparkles, Heart, Compass } from 'lucide-react';
+import { ShieldCheck, Plane, FileCheck2, Compass, BadgeCheck } from 'lucide-react';
 import { AGENCY_INFO } from '../data/travelData';
 import palaceDetailImg from '../assets/images/grand_palace_architecture_1792086231271.jpg';
 import { useLanguage } from '../context/LanguageContext';
@@ -7,20 +7,50 @@ import { useLanguage } from '../context/LanguageContext';
 export const AboutSection: React.FC = () => {
   const { lang, isRtl } = useLanguage();
 
+  const pillars = [
+    {
+      icon: ShieldCheck,
+      title: { ar: 'الحج والعمرة', en: 'Hajj and Umrah' },
+      body: {
+        ar: 'برنامج كامل: تذاكر، تأشيرة، إقامة في مكة والمدينة، وانتقالات، ومتابعة من فريق الشركة.',
+        en: 'A complete program: tickets, visa, accommodation in Makkah and Madinah, transfers and team follow-up.',
+      },
+    },
+    {
+      icon: Plane,
+      title: { ar: 'تذاكر الطيران', en: 'Flight tickets' },
+      body: {
+        ar: 'بنقارنلك الرحلات حسب السعر والمواعيد، ونوضحلك شروط التذكرة قبل الحجز.',
+        en: 'We compare flights by price and times, and explain the ticket conditions before booking.',
+      },
+    },
+    {
+      icon: FileCheck2,
+      title: { ar: 'التأشيرات', en: 'Visas' },
+      body: {
+        ar: 'بنعرفك متطلبات الوجهة، ونجهز المستندات معاك، ونتابع الإجراءات.',
+        en: 'We explain the requirements, prepare documents with you and follow the process.',
+      },
+    },
+    {
+      icon: Compass,
+      title: { ar: 'رحلات حسب الطلب', en: 'Custom trips' },
+      body: {
+        ar: 'للعائلات والمجموعات، على حسب ميزانيتك ومواعيدك وعدد الأفراد.',
+        en: 'For families and groups, according to your budget, dates and group size.',
+      },
+    },
+  ];
+
   return (
     <section id="about" className="py-24 bg-[#FAF9F6] scroll-mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          {/* Left/Start Visual Column */}
           <div className="lg:col-span-5 relative">
             <div className="relative rounded-2xl overflow-hidden shadow-2xl bg-neutral-900 border border-neutral-200">
               <img
                 src={palaceDetailImg}
-                alt={
-                  isRtl
-                    ? 'عمارة القصر الأبيض والبرك العاكسة الهادئة'
-                    : 'White Palace architecture and serene courtyard pools'
-                }
+                alt={isRtl ? 'عمارة القصر الأبيض والبرك العاكسة الهادئة' : 'White Palace architecture and courtyard pools'}
                 referrerPolicy="no-referrer"
                 className="w-full h-[460px] sm:h-[520px] object-cover"
               />
@@ -32,47 +62,44 @@ export const AboutSection: React.FC = () => {
                     isRtl ? 'font-cairo tracking-normal' : 'uppercase tracking-widest'
                   }`}
                 >
-                  {isRtl ? 'وكالة سفر خاصة' : 'Private Travel Atelier'}
+                  {isRtl ? 'مكتبنا' : 'Our office'}
                 </div>
                 <div className={`${isRtl ? 'font-cairo' : 'font-serif'} text-2xl font-bold mb-1`}>
                   {AGENCY_INFO.name[lang]}
                 </div>
                 <p className="text-xs text-neutral-300">
                   {isRtl
-                    ? 'مقرنا في مدينة 6 أكتوبر، الجيزة · نصمم رحلات لا تُنسى حول العالم.'
-                    : 'Headquartered in 6th of October, Giza · Delivering unforgettable bespoke journeys worldwide.'}
+                    ? 'مدينة 6 أكتوبر، الجيزة · ترخيص وزارة السياحة 476 فئة (أ)'
+                    : '6th of October, Giza · Ministry of Tourism licence 476, Category A'}
                 </p>
               </div>
             </div>
 
-            {/* Subtle decorative offset card */}
             <div className="hidden sm:block absolute -bottom-6 -end-6 bg-white p-5 rounded-xl shadow-lg border border-neutral-200 max-w-xs">
-              <div
-                className={`text-xs font-semibold text-neutral-400 mb-1 ${
-                  isRtl ? '' : 'uppercase tracking-wider'
-                }`}
-              >
-                {isRtl ? 'ضماننا لك' : 'Our Guarantee'}
+              <div className="flex items-center gap-2 text-[#b08d46] mb-1">
+                <BadgeCheck className="w-4 h-4" />
+                <span className={`text-xs font-semibold ${isRtl ? '' : 'uppercase tracking-wider'}`}>
+                  {isRtl ? 'الترخيص' : 'Licence'}
+                </span>
               </div>
               <div className={`${isRtl ? 'font-cairo' : 'font-serif'} text-sm font-bold text-neutral-900`}>
-                {isRtl ? 'بلا أي عناء · تخصيص 100%' : 'Zero hassle. 100% Tailored.'}
+                {isRtl ? 'وزارة السياحة — رقم 476 فئة (أ)' : 'Ministry of Tourism — no. 476, Category A'}
               </div>
               <p className="text-xs text-neutral-600 mt-1">
                 {isRtl
-                  ? 'يتم تنسيق كل حجز وتوصيل وجولة خاصة مباشرة بواسطة خبراء سفر متمرسين.'
-                  : 'Every reservation, transfer, and private tour is coordinated directly by seasoned travel architects.'}
+                  ? 'ومسجلة على البوابة المصرية للعمرة.'
+                  : 'Also registered on the Egyptian Umrah portal.'}
               </p>
             </div>
           </div>
 
-          {/* Right/End Text Column */}
           <div className="lg:col-span-7 space-y-6">
             <div
               className={`text-xs font-semibold text-[#b08d46] ${
                 isRtl ? 'font-cairo tracking-normal' : 'uppercase tracking-widest'
               }`}
             >
-              {isRtl ? 'من نحن' : 'Who We Are'}
+              {isRtl ? 'من نحن' : 'Who we are'}
             </div>
 
             <h2
@@ -81,70 +108,32 @@ export const AboutSection: React.FC = () => {
               } text-3xl sm:text-4xl lg:text-5xl font-bold text-neutral-900`}
               style={{ textWrap: 'balance' }}
             >
-              {isRtl
-                ? 'نصنع رحلات لا تُنسى بكل سلاسة وراحة'
-                : 'Crafting Unforgettable Journeys with Pure Ease'}
+              {isRtl ? 'شركة سياحة في الجيزة من أكتر من 40 سنة' : 'A Giza travel company for more than 40 years'}
             </h2>
 
-            <p className="text-base sm:text-lg text-neutral-700 leading-relaxed font-light">
+            <p className="text-base sm:text-lg text-neutral-700 leading-relaxed">
               {AGENCY_INFO.aboutMission[lang]}
             </p>
 
             <p className="text-sm text-neutral-600 leading-relaxed">
               {isRtl
-                ? 'سواء كنت تحلم بهدوء الكثبان الصحراوية عند الغسق، أو الإبحار الخاص بالكاتاماران عبر الخلجان الجبلية الهادئة، أو الجولات الثقافية الراقية في أجمل العواصم مع أحبائك، فإننا نصوغ كل لحظة بعناية وضيافة استثنائية.'
-                : 'Whether you yearn for the secluded serenity of Arabian red dunes at twilight, private catamaran sailing through tranquil mountain coves, or grand cultural tours of marble capitals with your loved ones, we curate each moment with meticulous hospitality.'}
+                ? 'شغلنا الأساسي الحج والعمرة، ومعاهم بنحجز تذاكر الطيران ونساعد في التأشيرات. ولو عايز رحلة للعيلة أو مجموعة، بنعملك برنامج على حسب ميزانيتك ومواعيدك.'
+                : 'Our core work is Hajj and Umrah, alongside flight tickets and visa help. For families or groups we build a program around your budget and dates.'}
             </p>
 
-            {/* Core Pillars */}
             <div className="pt-6 border-t border-neutral-200/80 grid grid-cols-1 sm:grid-cols-2 gap-6">
-              <div className="space-y-1.5">
-                <div className="flex items-center gap-2 text-sm font-semibold text-neutral-900">
-                  <Heart className="w-4 h-4 text-[#c5a059]" />
-                  <span>{isRtl ? 'للأزواج المغامرين' : 'Adventurous Couples'}</span>
-                </div>
-                <p className="text-xs text-neutral-600 leading-relaxed">
-                  {isRtl
-                    ? 'عشاء خاص تحت النجوم، جولات سفاري كلاسيكية، ملاذات شاطئية رومانسية ومفاجآت للمناسبات الخاصة.'
-                    : 'Private stargazing dinners, vintage safari dune rides, romantic beach hideaways, and anniversary surprises.'}
-                </p>
-              </div>
-
-              <div className="space-y-1.5">
-                <div className="flex items-center gap-2 text-sm font-semibold text-neutral-900">
-                  <Shield className="w-4 h-4 text-[#c5a059]" />
-                  <span>{isRtl ? 'الرحلات العائلية' : 'Family Expeditions'}</span>
-                </div>
-                <p className="text-xs text-neutral-600 leading-relaxed">
-                  {isRtl
-                    ? 'برامج ملائمة للأطفال، فلل خاصة واسعة، جولات ثقافية منتقاة ومواصلات خاصة مريحة.'
-                    : 'Kid-friendly itineraries, spacious private villas, curated cultural walks, and comfortable private transport.'}
-                </p>
-              </div>
-
-              <div className="space-y-1.5">
-                <div className="flex items-center gap-2 text-sm font-semibold text-neutral-900">
-                  <Compass className="w-4 h-4 text-[#c5a059]" />
-                  <span>{isRtl ? 'كونسيرج شامل من البداية للنهاية' : 'End-to-End Concierge'}</span>
-                </div>
-                <p className="text-xs text-neutral-600 leading-relaxed">
-                  {isRtl
-                    ? 'من لحظة مغادرتك من مصر أو من الخارج حتى وصولك لوجهتك، يدير منسّقك الخاص كافة التفاصيل.'
-                    : 'From your departure in Egypt or abroad to your vacation arrival, your dedicated host manages every detail.'}
-                </p>
-              </div>
-
-              <div className="space-y-1.5">
-                <div className="flex items-center gap-2 text-sm font-semibold text-neutral-900">
-                  <Sparkles className="w-4 h-4 text-[#c5a059]" />
-                  <span>{isRtl ? 'شفافية وتجربة حصرية' : 'Tailored & Transparent'}</span>
-                </div>
-                <p className="text-xs text-neutral-600 leading-relaxed">
-                  {isRtl
-                    ? 'بلا رسوم مخفية ولا رحلات جماعية تقليدية — فقط سفر فاخر مصمم خصيصاً لراحتكم.'
-                    : 'No hidden fees, no standard commercial tour groups — only authentic, bespoke luxury travel.'}
-                </p>
-              </div>
+              {pillars.map((pillar, i) => {
+                const Icon = pillar.icon;
+                return (
+                  <div key={i} className="space-y-1.5">
+                    <div className="flex items-center gap-2 text-sm font-semibold text-neutral-900">
+                      <Icon className="w-4 h-4 text-[#c5a059]" />
+                      <span>{pillar.title[lang]}</span>
+                    </div>
+                    <p className="text-xs text-neutral-600 leading-relaxed">{pillar.body[lang]}</p>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>

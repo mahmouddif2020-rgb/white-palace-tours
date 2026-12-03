@@ -72,3 +72,40 @@ export const PILGRIMAGE_PROGRAMS: PilgrimageProgram[] = [
     },
   },
 ];
+
+export const PROGRAM_TIERS = {
+  title: { ar: 'مستويات برامج العمرة', en: 'Umrah program levels' },
+  intro: {
+    ar: 'برامج العمرة بتتقسم لتلات مستويات، والفرق الأساسي بينهم في الفندق وقربه من الحرم والخدمات.',
+    en: 'Umrah programs come in three levels; the main difference is the hotel, its distance from the Haram and the services.',
+  },
+  tiers: [
+    {
+      name: { ar: 'اقتصادي', en: 'Economy' },
+      desc: {
+        ar: 'أقل تكلفة، إقامة بسيطة وخدمات أساسية.',
+        en: 'Lowest cost, simple accommodation and basic services.',
+      },
+    },
+    {
+      name: { ar: '4 نجوم', en: '4-star' },
+      desc: {
+        ar: 'توازن بين السعر والراحة، فنادق كويسة وخدمات أكتر.',
+        en: 'A balance of price and comfort, with good hotels and more services.',
+      },
+    },
+    {
+      name: { ar: '5 نجوم', en: '5-star' },
+      desc: {
+        ar: 'فنادق قريبة من الحرم وخدمات مميزة.',
+        en: 'Hotels close to the Haram with premium services.',
+      },
+    },
+  ],
+  priceNote: {
+    ar: 'الأسعار بتتغير حسب الفندق وعدد الليالي ونوع الغرفة وميعاد السفر — كلّمنا واتساب على 01281755591 وهنبعتلك سعر ميعادك.',
+    en: 'Prices change with the hotel, nights, room type and travel date. Message us on WhatsApp at 01281755591 for the price of your dates.',
+  },
+  linkLabel: { ar: 'إيه اللي بيحدد سعر العمرة؟', en: 'What decides the Umrah price?' },
+  linkHref: '/as3ar-el-omra-2026.html',
+};

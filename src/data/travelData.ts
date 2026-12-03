@@ -71,28 +71,33 @@ export const AGENCY_INFO = {
     'https://www.google.com/maps/search/?api=1&query=district+4+neighborhood+6+block+1363+6th+of+October+Giza+12573',
   workingHours: {
     days: {
-      ar: 'الاثنين – الأحد',
-      en: 'Monday – Sunday',
+      ar: 'السبت – الخميس',
+      en: 'Saturday – Thursday',
     },
-    time: '09:00 – 17:00',
+    time: '09:00 – 19:00',
+    closed: {
+      ar: 'الجمعة إجازة',
+      en: 'Closed on Friday',
+    },
     timezone: {
       ar: 'بتوقيت القاهرة',
       en: 'Cairo Time',
     },
     openHour: 9,
-    closeHour: 17,
+    closeHour: 19,
+    closedWeekday: 5,
   },
   tagline: {
-    ar: 'استكشف رحلات لا تُنسى حول العالم',
-    en: 'Explore Unforgettable Journeys Across the World',
+    ar: 'حج وعمرة وتذاكر طيران وتأشيرات',
+    en: 'Hajj, Umrah, flight tickets and visas',
   },
   subtagline: {
-    ar: 'اكتشف تجارب سفر مصممة خصيصاً للأزواج والعائلات',
-    en: 'Discover tailored travel experiences for couples and families',
+    ar: 'شركة سياحة في الجيزة من أكتر من 40 سنة',
+    en: 'A Giza travel company for more than 40 years',
   },
   aboutMission: {
-    ar: 'في وايت بالاس، نتخصص في تصميم عطلات استثنائية للأزواج والعائلات الباحثة عن المغامرة والراحة. يتولى فريق خبرائنا كافة عناء التخطيط، لنضمن توافق كل تفصيلة مع أحلام سفركم. ثقوا بنا لتقديم تجارب لا تُنسى حول العالم.',
-    en: 'At whitepalace, we specialise in crafting bespoke vacations for adventurous couples and families. Our expert team takes the hassle out of planning, ensuring every detail aligns with your travel dreams. Trust us to deliver unforgettable experiences across the world.',
+    ar: 'وايت بالاس شركة سياحة مقرها مدينة 6 أكتوبر في الجيزة، وشغلها الأساسي الحج والعمرة وتذاكر الطيران والتأشيرات. بنرتب البرنامج كامل من أول الحجز لحد العودة: التذاكر، والتأشيرة، والإقامة في مكة والمدينة، والانتقالات، ومتابعة من فريق الشركة. وبنظّم كمان رحلات للعائلات والمجموعات على حسب طلبها.',
+    en: 'White Palace is a travel company based in 6th of October, Giza, focused on Hajj, Umrah, flight tickets and visas. We arrange the whole trip from booking to return: tickets, visa, accommodation in Makkah and Madinah, transfers, and follow-up from our team. We also plan trips for families and groups on request.',
   },
   copyrightYear: 2026,
 };
@@ -196,13 +201,13 @@ export const EXPERIENCES: TravelExperience[] = [
         'إقامة فاخرة مطلة على الشاطئ',
         'توصيل خاص من وإلى المطار',
         'إفطار يومي وعشاءان خاصان',
-        'منسّق سفر شخصي على مدار 24/7',
+        'متابعة من فريق الشركة',
       ],
       en: [
         'Luxury beachfront accommodation',
         'Private airport chauffeur',
         'Daily breakfast & 2 private dinners',
-        'Dedicated 24/7 personal travel host',
+        'Follow-up from our team',
       ],
     },
   },
@@ -387,13 +392,13 @@ export const EXPERIENCES: TravelExperience[] = [
       ar: [
         'جناح عائلي في فندق قصر 5 نجوم',
         'سيارة عائلية فاخرة خاصة مع سائق',
-        'تذاكر دخول VIP بدون انتظار',
+        'تذاكر دخول مسبقة',
         'ألبوم صور عائلي تذكاري',
       ],
       en: [
         '5-Star Palace Hotel Family Suite',
         'Private family luxury minivan',
-        'VIP skip-the-line entrance passes',
+        'Pre-booked entrance tickets',
         'Family photography keepsake album',
       ],
     },
@@ -433,13 +438,13 @@ export const EXPERIENCES: TravelExperience[] = [
     },
     highlights: {
       ar: [
-        'يخت فاخر بطول 75 قدماً مع قبطان ومضيف وطاهٍ خاص على متنه',
+        'يخت خاص مع قبطان وطاقم',
         'معدات رياضات مائية وألواح تجديف متوفرة بالكامل',
         'إبحار ساحر وقت الغروب أمام أشهر المعالم الساحلية',
         'حفل شواء مفتوح طازج يُعد حسب ذوقكم على سطح اليخت',
       ],
       en: [
-        '75ft tri-deck yacht with private captain, steward, and onboard chef',
+        'Private yacht with captain and crew',
         'Sea bob & paddleboard water sports equipment included',
         'Sunset champagne cruise passing world-famous architectural skylines',
         'Customizable open-air barbecue prepared fresh on the sun deck',
@@ -757,52 +762,62 @@ export const BLOG_PREVIEWS = [
 export const FAQS = [
   {
     q: {
-      ar: 'ما هي الوجهات التي تتخصص فيها وايت بالاس للرحلات والسياحة؟',
-      en: 'Which destinations does White Palace Tours specialize in?',
+      ar: 'إيه الخدمات اللي وايت بالاس بتقدمها؟',
+      en: 'What services does White Palace offer?',
     },
     a: {
-      ar: 'نصمم عطلات فاخرة حسب الطلب حول العالم للأزواج والعائلات — بما في ذلك الشواطئ الاستوائية الهادئة ورحلات جزر المتوسط والعواصم الثقافية — مع تخصص مميز في المغامرات الفاخرة في الإمارات والمنطقة العربية.',
-      en: 'We curate bespoke vacations worldwide for couples and families—including serene tropical beaches, Mediterranean island voyages, and cultural capitals—with a dedicated specialty in unique luxury adventures across the UAE and Arabian peninsula.',
+      ar: 'بنرتب الحج والعمرة (تذاكر، تأشيرة، إقامة في مكة والمدينة، وانتقالات)، وبنحجز تذاكر الطيران، ونساعد في تجهيز التأشيرات، وبنظّم رحلات على حسب الطلب للعائلات والمجموعات. الشركة في مدينة 6 أكتوبر، الجيزة، ومرخصة من وزارة السياحة رقم 476 فئة (أ).',
+      en: 'We arrange Hajj and Umrah (tickets, visa, accommodation in Makkah and Madinah, transfers), book flight tickets, help with visa paperwork, and plan custom trips for families and groups. We are based in 6th of October, Giza, licensed by the Ministry of Tourism, no. 476, category A.',
     },
   },
   {
     q: {
-      ar: 'هل يمكن تخصيص برامج الرحلات بالكامل لعائلتنا أو لشهر العسل؟',
-      en: 'Can itineraries be completely customized for our family or honeymoon?',
+      ar: 'ليه مفيش سعر ثابت للعمرة على الموقع؟',
+      en: 'Why is there no fixed Umrah price on the website?',
     },
     a: {
-      ar: 'بالتأكيد. كل رحلة نصممها فريدة من نوعها. نقوم بتعديل وتيرة الرحلة، وأماكن الإقامة، والمواصلات الخاصة، واللمسات المميزة (مثل العشاء الخاص أو مفاجآت الذكرى السنوية) لتناسب تفضيلاتكم تماماً.',
-      en: 'Absolutely. Every journey we design is bespoke. We adjust pacing, accommodations, private transport, and special touches (like private dining or surprise anniversary arrangements) to your exact preferences.',
+      ar: 'سعر العمرة والحج بيتغير حسب مستوى الفندق وقربه من الحرم، وعدد الليالي، ونوع الغرفة، وشركة الطيران، وميعاد السفر. عشان كده بنكتب سعر لكل ميعاد. كلّمنا على واتساب 01281755591 وهنبعتلك سعر ميعادك والبرامج المتاحة.',
+      en: 'Hajj and Umrah prices change with the hotel level and distance from the Haram, the number of nights, room type, airline and travel date. So we quote per date. Message us on WhatsApp at 01281755591 for your dates and the available programs.',
     },
   },
   {
     q: {
-      ar: 'كيف تتعامل وايت بالاس مع الدعم والمتابعة أثناء عطلتنا؟',
-      en: 'How does White Palace handle on-the-ground support during our vacation?',
+      ar: 'هل يمكن تخصيص البرنامج لعيلتي أو لشهر العسل؟',
+      en: 'Can the program be customised for my family or honeymoon?',
     },
     a: {
-      ar: 'يتم تخصيص منسّق سفر شخصي لكم متاح على مدار 24/7 عبر واتساب والهاتف. بدءاً من استقبال VIP في المطار وحتى حجوزات المطاعم في اللحظات الأخيرة، فريقنا دائماً بجانبكم.',
-      en: 'You are assigned a dedicated 24/7 personal travel host accessible via WhatsApp and phone. From airport VIP reception to last-minute restaurant bookings, our team is always on call.',
+      ar: 'أيوه. بنظّم البرنامج على حسب عدد الأفراد وميزانيتك ومواعيدك: مستوى الفندق، وعدد الليالي، والطيران، والانتقالات.',
+      en: 'Yes. We build the program around your group size, budget and dates: hotel level, number of nights, flights and transfers.',
     },
   },
   {
     q: {
-      ar: 'هل يمكننا زيارة مكتبكم في مدينة 6 أكتوبر بالجيزة؟',
-      en: 'Can we visit your office in 6th of October, Giza?',
+      ar: 'بتتابعوا معايا أثناء الرحلة؟',
+      en: 'Do you follow up with me during the trip?',
     },
     a: {
-      ar: 'نعم بالتأكيد! يسعدنا استقبالكم في مكتبنا بالحي الرابع، المجاورة السادسة، عمارة 1363، مدينة 6 أكتوبر، الجيزة. نعمل يومياً من الساعة 09:00 صباحاً حتى 17:00 مساءً. يمكنكم الاتصال بنا على +20 128 175 5591 لحجز استشارة سفر خاصة.',
-      en: 'Yes! You are welcome to visit our office at District 4, Neighborhood 6, Block 1363, 6th of October, Giza. We are open Monday to Sunday from 09:00 to 17:00. Feel free to call us at +20 128 175 5591 to schedule a private travel consultation.',
+      ar: 'أيوه، فريق الشركة بيتابع معاك على واتساب والتليفون من أول الحجز لحد العودة، خلال مواعيد العمل: من 9 الصبح لـ 7 بالليل، السبت للخميس.',
+      en: 'Yes. Our team follows up with you on WhatsApp and phone from booking to return, during working hours: 9 am to 7 pm, Saturday to Thursday.',
     },
   },
   {
     q: {
-      ar: 'ما هي سياسة الحجز والدفعة المقدمة لديكم؟',
-      en: 'What is your booking and deposit policy?',
+      ar: 'إيه سياسة الحجز والدفعة المقدمة؟',
+      en: 'What is the booking and deposit policy?',
     },
     a: {
-      ar: 'بعد اعتماد برنامج رحلتكم المخصص، تؤكّد دفعة مقدمة بنسبة 30% جميع الفلل الخاصة والمرشدين واليخوت. ويتم سداد المبلغ المتبقي بمرونة قبل موعد الوصول وبشفافية كاملة.',
-      en: 'After finalizing your bespoke itinerary proposal, a 30% deposit secures all private villas, guides, and charters. The remaining balance is handled flexibly prior to arrival with full transparency.',
+      ar: 'بنحدد معاك تفاصيل الدفع قبل الحجز — الدفعة المقدمة وميعاد سداد الباقي — وبتتكتب في عرض السعر بتاعك. ومفيش أي دفع من خلال الموقع.',
+      en: 'We agree the payment details with you before booking — the deposit and when the balance is due — and they are written in your quote. No payment is taken on the website.',
+    },
+  },
+  {
+    q: {
+      ar: 'هل يمكننا زيارة مكتبكم في 6 أكتوبر؟',
+      en: 'Can we visit your office in 6th of October?',
+    },
+    a: {
+      ar: 'أيوه، يسعدنا استقبالك في مكتبنا: الحي الرابع، المجاورة السادسة، عمارة 1363، مدينة 6 أكتوبر، الجيزة. مواعيد العمل من 9 الصبح لـ 7 بالليل، السبت للخميس، والجمعة إجازة. كلّمنا على 01281755591 قبل ما تيجي.',
+      en: 'Yes, you are welcome at our office: District 4, Neighbourhood 6, Building 1363, 6th of October, Giza. Open 9 am to 7 pm, Saturday to Thursday; closed Friday. Call 01281755591 before you come.',
     },
   },
 ];

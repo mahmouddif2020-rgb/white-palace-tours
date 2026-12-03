@@ -1,7 +1,7 @@
 import React from 'react';
 import { Moon, Star, ShieldCheck, BadgeCheck, Globe2, MapPin, Plane, BedDouble, CarFront, MessageCircle } from 'lucide-react';
 import { AGENCY_INFO } from '../data/travelData';
-import { HAJJ_UMRAH_SECTION, PILGRIMAGE_PROGRAMS } from '../data/hajjUmrah';
+import { HAJJ_UMRAH_SECTION, PILGRIMAGE_PROGRAMS, PROGRAM_TIERS } from '../data/hajjUmrah';
 import { useLanguage } from '../context/LanguageContext';
 
 export const HajjUmrahSection: React.FC = () => {
@@ -109,6 +109,31 @@ export const HajjUmrahSection: React.FC = () => {
               </article>
             );
           })}
+        </div>
+
+        {/* Program levels + pricing note */}
+        <div className="mt-12 rounded-xl border border-[#c5a059]/25 bg-white/[0.04] p-6 sm:p-8">
+          <h3 className={`${isRtl ? 'font-cairo' : 'font-serif'} text-xl font-bold mb-2`}>
+            {PROGRAM_TIERS.title[lang]}
+          </h3>
+          <p className="text-sm text-white/75 leading-relaxed mb-5">{PROGRAM_TIERS.intro[lang]}</p>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            {PROGRAM_TIERS.tiers.map((tier, i) => (
+              <div key={i} className="rounded-lg border border-[#c5a059]/20 bg-[#0b3b2e]/60 p-4">
+                <div className="text-sm font-bold text-[#dac9ac] mb-1">{tier.name[lang]}</div>
+                <p className="text-xs text-white/75 leading-relaxed">{tier.desc[lang]}</p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-5 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
+            <p className="text-xs text-white/70 leading-relaxed">{PROGRAM_TIERS.priceNote[lang]}</p>
+            <a
+              href={PROGRAM_TIERS.linkHref}
+              className="text-xs font-semibold text-[#dac9ac] underline underline-offset-4 hover:text-white whitespace-nowrap"
+            >
+              {PROGRAM_TIERS.linkLabel[lang]}
+            </a>
+          </div>
         </div>
 
         <p className="mt-8 text-center text-xs text-white/60">{section.note[lang]}</p>

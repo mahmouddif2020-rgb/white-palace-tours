@@ -56,13 +56,16 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
   const isOfficeOpen = () => {
     try {
       const now = new Date();
-      const cairoTimeStr = now.toLocaleTimeString('en-US', {
+      const cairoParts = new Intl.DateTimeFormat('en-US', {
         timeZone: 'Africa/Cairo',
-        hour12: false,
         hour: 'numeric',
-      });
-      const hour = parseInt(cairoTimeStr, 10);
-      return hour >= 9 && hour < 17;
+        weekday: 'short',
+        hour12: false,
+      }).formatToParts(now);
+      const hour = parseInt(cairoParts.find((p) => p.type === 'hour')?.value || '0', 10);
+      const weekday = cairoParts.find((p) => p.type === 'weekday')?.value || '';
+      if (weekday === 'Fri') return false;
+      return hour >= 9 && hour < 19;
     } catch {
       return true;
     }
@@ -244,7 +247,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                       dir="ltr"
                       className="text-base font-bold text-neutral-900 hover:text-[#b08d46] transition-colors font-mono tabular-nums inline-block"
                     >
-                      {AGENCY_INFO.phone}
+                      {AGENCY_INFO.phoneFormatted}
                     </a>
                   </div>
                 </div>
@@ -263,7 +266,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                     <MessageCircle className="w-4 h-4 text-emerald-600" />
                     <span>
                       {isRtl ? 'تواصل عبر واتساب' : 'Chat on WhatsApp'}{' '}
-                      <span dir="ltr">({AGENCY_INFO.phone})</span>
+                      <span dir="ltr">({AGENCY_INFO.phoneFormatted})</span>
                     </span>
                   </a>
                 </div>
@@ -298,13 +301,16 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                     </span>
                   </div>
                   <div className="text-sm font-semibold text-neutral-900 mt-0.5">
-                    {isRtl ? 'مفتوح اليوم' : 'Open today'}
+                    {AGENCY_INFO.workingHours.days[lang]}
                   </div>
                   <div className="text-xs text-neutral-600 mt-0.5">
                     <span className="font-mono tabular-nums" dir="ltr">
                       {AGENCY_INFO.workingHours.time}
                     </span>{' '}
                     ({AGENCY_INFO.workingHours.timezone[lang]})
+                  </div>
+                  <div className="text-xs text-neutral-500 mt-0.5">
+                    {AGENCY_INFO.workingHours.closed[lang]}
                   </div>
                 </div>
               </div>
@@ -338,19 +344,19 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                     isRtl ? 'tracking-normal' : 'uppercase tracking-widest'
                   }`}
                 >
-                  {isRtl ? 'ابدأ التخطيط' : 'Start Planning'}
+                  {isRtl ? 'استفسار سريع' : 'Quick enquiry'}
                 </div>
                 <h3
                   className={`${
                     isRtl ? 'font-cairo' : 'font-serif'
                   } text-2xl sm:text-3xl font-bold text-neutral-900`}
                 >
-                  {isRtl ? 'تواصل معنا الآن!' : 'Get in Touch!'}
+                  {isRtl ? 'كلمنا على واتساب' : 'Message us on WhatsApp'}
                 </h3>
                 <p className="text-xs sm:text-sm text-neutral-500 mt-1">
                   {isRtl
-                    ? 'أدخل بياناتك وتفضيلات سفرك، وسيتواصل معك منسّق السفر الخاص بنا خلال ساعتين.'
-                    : 'Fill in your details and travel preferences. Our private travel host will respond within 2 hours.'}
+                    ? 'اكتب بياناتك، وهنبعتلك على واتساب وهنرد عليك خلال مواعيد العمل.'
+                    : 'Leave your details and we will reply on WhatsApp during working hours.'}
                 </p>
               </div>
 

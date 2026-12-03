@@ -21,11 +21,11 @@ export const Navbar: React.FC<NavbarProps> = ({ onPlanTripClick }) => {
   }, []);
 
   const navLinks = [
-    { href: '#experiences', label: isRtl ? 'الرحلات والتجارب' : 'Experiences' },
     { href: '#hajj-umrah', label: isRtl ? 'الحج والعمرة' : 'Hajj & Umrah' },
+    { href: '#flights-visas', label: isRtl ? 'الطيران والتأشيرات' : 'Flights & Visas' },
+    { href: '#experiences', label: isRtl ? 'رحلات' : 'Trips' },
     { href: '#about', label: isRtl ? 'من نحن' : 'About' },
     { href: '#gallery', label: isRtl ? 'معرض الصور' : 'Photo Gallery' },
-    { href: '#blog', label: isRtl ? 'المدونة' : 'Journal' },
     { href: '#contact', label: isRtl ? 'اتصل بنا' : 'Contact' },
   ];
 

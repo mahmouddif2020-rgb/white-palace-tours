@@ -35,8 +35,8 @@ export const Footer: React.FC = () => {
 
             <p className="text-xs sm:text-sm text-neutral-400 leading-relaxed max-w-sm">
               {isRtl
-                ? 'نتخصص في تصميم عطلات استثنائية للأزواج والعائلات الباحثة عن المغامرة والراحة حول العالم.'
-                : 'Specialising in crafting bespoke vacations for adventurous couples and families across the world.'}
+                ? 'شركة سياحة في مدينة 6 أكتوبر، الجيزة. حج وعمرة وتذاكر طيران وتأشيرات، ورحلات حسب الطلب.'
+                : 'A travel company in 6th of October, Giza. Hajj, Umrah, flight tickets, visas and custom trips.'}
             </p>
 
             <div className="pt-2 flex items-center gap-3">
@@ -77,28 +77,38 @@ export const Footer: React.FC = () => {
             </div>
             <ul className="space-y-2 text-xs text-neutral-400">
               <li>
-                <a href="#experiences" className="hover:text-white transition-colors">
-                  {isRtl ? 'الرحلات والتجارب المختارة' : 'Curated Experiences'}
-                </a>
-              </li>
-              <li>
                 <a href="#hajj-umrah" className="hover:text-white transition-colors">
-                  {isRtl ? 'عن وايت بالاس' : 'About White Palace'}
+                  {isRtl ? 'الحج والعمرة' : 'Hajj & Umrah'}
                 </a>
               </li>
               <li>
-                <a href="#gallery" className="hover:text-white transition-colors">
-                  {isRtl ? 'معرض صور الرحلات' : 'Travel Photo Gallery'}
+                <a href="/umrah.html" className="hover:text-white transition-colors">
+                  {isRtl ? 'العمرة والحج — التفاصيل' : 'Umrah & Hajj details'}
                 </a>
               </li>
               <li>
-                <a href="#blog" className="hover:text-white transition-colors">
-                  {isRtl ? 'المدونة ومقالات السفر' : 'Travel Journal & Blog'}
+                <a href="/as3ar-el-omra-2026.html" className="hover:text-white transition-colors">
+                  {isRtl ? 'أسعار العمرة 2026' : 'Umrah prices 2026'}
+                </a>
+              </li>
+              <li>
+                <a href="/flights.html" className="hover:text-white transition-colors">
+                  {isRtl ? 'حجز تذاكر طيران' : 'Flight tickets'}
+                </a>
+              </li>
+              <li>
+                <a href="/visas.html" className="hover:text-white transition-colors">
+                  {isRtl ? 'التأشيرات' : 'Visas'}
+                </a>
+              </li>
+              <li>
+                <a href="#experiences" className="hover:text-white transition-colors">
+                  {isRtl ? 'رحلات وتجارب' : 'Trips & experiences'}
                 </a>
               </li>
               <li>
                 <a href="#contact" className="hover:text-white transition-colors">
-                  {isRtl ? 'تواصل مع مستشارينا' : 'Contact Our Advisors'}
+                  {isRtl ? 'اتصل بنا' : 'Contact us'}
                 </a>
               </li>
             </ul>
@@ -127,16 +137,19 @@ export const Footer: React.FC = () => {
                   dir="ltr"
                   className="hover:text-white transition-colors font-mono tabular-nums"
                 >
-                  {AGENCY_INFO.phone}
+                  {AGENCY_INFO.phoneFormatted}
                 </a>
               </div>
 
-              <div className="text-neutral-500 pt-1">
-                {isRtl ? 'مواعيد العمل: مفتوح اليوم ·' : 'Hours: Open today ·'}{' '}
+              <div className="text-neutral-500 pt-1 leading-relaxed">
+                {isRtl ? 'مواعيد العمل:' : 'Hours:'}{' '}
+                {AGENCY_INFO.workingHours.days[lang]} ·{' '}
                 <span className="font-mono tabular-nums" dir="ltr">
                   {AGENCY_INFO.workingHours.time}
                 </span>{' '}
                 ({AGENCY_INFO.workingHours.timezone[lang]})
+                <br />
+                {AGENCY_INFO.workingHours.closed[lang]}
               </div>
             </div>
           </div>
