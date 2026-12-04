@@ -104,7 +104,7 @@ export const Hero: React.FC<HeroProps> = ({ onExploreClick }) => {
           }`}
           style={{ textWrap: 'balance' }}
         >
-          {isRtl ? 'حج وعمرة وتذاكر طيران وتأشيرات' : 'Hajj, Umrah, flight tickets and visas'}
+          {isRtl ? 'حجز طيران وعمرة وحج وتأشيرات في 6 أكتوبر' : 'Hajj, Umrah, flight tickets and visas'}
         </h1>
 
         <p
