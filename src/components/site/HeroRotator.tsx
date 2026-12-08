@@ -248,7 +248,7 @@ export const HeroRotator: React.FC<{ card?: React.ReactNode }> = ({ card }) => {
           </div>
         </div>
 
-        {card && (
+        {card && active === 0 && (
           <div className="mt-7 w-full rounded-2xl border border-white/20 bg-white/95 p-4 shadow-[0_20px_50px_-30px_rgba(4,23,15,0.9)] backdrop-blur-sm sm:max-w-[360px] lg:absolute lg:bottom-12 lg:end-8 lg:mt-0 lg:w-[330px] lg:p-5">
             {card}
           </div>

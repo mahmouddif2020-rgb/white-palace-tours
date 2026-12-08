@@ -37,78 +37,91 @@ export const FlightsPage: React.FC = () => {
       <Header active="flights" />
 
       {/* Hero */}
-      <section className="relative overflow-hidden bg-[#FBF6EE]">
-        <div className="absolute inset-y-0 start-0 hidden w-[56%] bg-[#FAF3E9] lg:block" aria-hidden="true" />
-        <div className="relative mx-auto grid max-w-[1300px] items-start gap-9 px-5 py-9 sm:px-8 lg:grid-cols-2 lg:gap-12 lg:py-16">
-          <div>
-            <Credentials />
+      <section className="relative isolate overflow-hidden bg-[#0E4A3C]">
+        <img
+          src={flightHero}
+          alt={
+            isRtl
+              ? 'جناح طائرة فوق السحاب في رحلة من القاهرة'
+              : 'An aircraft wing above the clouds on a flight from Cairo'
+          }
+          className="absolute inset-0 h-full w-full object-cover object-center"
+        />
+        <div
+          className="absolute inset-0 bg-gradient-to-t from-[#04170F]/95 via-[#04170F]/70 to-[#04170F]/40"
+          aria-hidden="true"
+        />
+        <div
+          className="absolute inset-0 bg-gradient-to-l from-[#04170F]/70 via-transparent to-transparent"
+          aria-hidden="true"
+        />
+        <div
+          className="absolute inset-x-0 top-0 h-[45%] bg-gradient-to-b from-[#04170F]/60 via-[#04170F]/25 to-transparent"
+          aria-hidden="true"
+        />
 
-            <h1 className="mt-6 text-[31px] font-extrabold leading-[1.5] tracking-tight text-[#16241E] sm:text-[38px] lg:text-[44px] lg:leading-[1.45]">
+        <div className="relative mx-auto flex min-h-[600px] max-w-[1300px] flex-col justify-end px-5 pb-7 pt-20 sm:px-8 sm:pb-10 lg:min-h-[700px] lg:justify-center lg:pb-14">
+          <div className="max-w-[610px]">
+            <Credentials onImage />
+
+            <h1 className="mt-5 text-[30px] font-extrabold leading-[1.45] text-white sm:text-[38px] lg:text-[46px] lg:leading-[1.35]">
               {isRtl ? (
                 <>
-                  تذكرة طيران لأي مكان، <span className="text-[#B4512E]">وتأشيرتك معاها.</span>
+                  تذكرة طيران لأي مكان، <span className="text-[#E8A87C]">وتأشيرتك معاها.</span>
                 </>
               ) : (
                 <>
-                  A flight ticket anywhere, <span className="text-[#B4512E]">and your visa with it.</span>
+                  A flight ticket anywhere, <span className="text-[#E8A87C]">and your visa with it.</span>
                 </>
               )}
             </h1>
 
-            <p className="mt-5 max-w-[540px] text-[14.5px] leading-[2] text-[#4C5C54] lg:text-[15.5px]">
+            <p className="mt-4 max-w-[540px] text-[13.5px] leading-[1.95] text-white/85 sm:text-[15px]">
               {isRtl
                 ? 'بنحجز على الخطوط اللي بتشغلها فعلاً من القاهرة — جدة والمدينة وجوبا والشام والخليج وأوروبا وامريكا — ونساعدك في تأشيرة العمرة أو الزيارة والباركود والتأمين الطبي.'
                 : 'We book on the airlines that actually fly from Cairo — Jeddah, Madinah, Juba, the Levant, the Gulf, Europe and the Americas — and we help with the Umrah or visit visa, the barcode and the medical insurance.'}
             </p>
 
-            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <WaButton href={wa(isRtl ? 'استفسار عن تذكرة طيران' : 'Flight ticket enquiry')}>
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <WaButton
+                href={wa(isRtl ? 'استفسار عن تذكرة طيران' : 'Flight ticket enquiry')}
+                className="!bg-white !text-[#0E4A3C] hover:!bg-[#FBF6EE]"
+              >
                 {isRtl ? 'كلّمنا على واتساب' : 'Message us on WhatsApp'}
               </WaButton>
-              <OutlineButton href={wa(isRtl ? 'تفاصيل رحلتي: من ... إلى ... بتاريخ ...' : 'My trip: from ... to ... on ...')}>
+              <OutlineButton
+                href={wa(isRtl ? 'تفاصيل رحلتي: من ... إلى ... بتاريخ ...' : 'My trip: from ... to ... on ...')}
+                className="!border-white/40 !bg-white/10 !text-white backdrop-blur-sm hover:!border-white/70"
+              >
                 {isRtl ? 'ابعتلنا تفاصيل رحلتك' : 'Send us your trip details'}
               </OutlineButton>
             </div>
 
-            <div className="mt-8">
-              <TrustRow variant="flights" />
+            <div className="mt-7 hidden lg:block">
+              <TrustRow variant="flights" onImage />
             </div>
           </div>
 
-          <div>
-            <div className="overflow-hidden rounded-[26px] border border-[#EFE3D0] shadow-[0_36px_70px_-45px_rgba(22,36,30,0.65)]">
-              <img
-                src={flightHero}
-                alt={
-                  isRtl
-                    ? 'جناح طائرة فوق السحاب'
-                    : 'An aircraft wing above the clouds'
-                }
-                className="h-[230px] w-full object-cover sm:h-[300px] lg:h-[330px]"
-              />
+          <div className="mt-7 w-full rounded-2xl border border-white/20 bg-white/95 p-4 shadow-[0_20px_50px_-30px_rgba(4,23,15,0.9)] backdrop-blur-sm sm:max-w-[360px] lg:absolute lg:bottom-12 lg:end-8 lg:mt-0 lg:w-[330px] lg:p-5">
+            <div className="text-center text-[11px] font-bold text-[#B4512E]">
+              {isRtl ? 'وجهات من القاهرة — من آخر حجوزاتنا' : 'Destinations from Cairo, from our recent bookings'}
             </div>
-
-            <div className="mt-4 rounded-[22px] border border-[#E8DCC9] bg-white p-5 shadow-[0_18px_40px_-38px_rgba(22,36,30,0.9)]">
-              <div className="text-center text-[12px] font-bold text-[#B4512E]">
-                {isRtl ? 'وجهات من القاهرة — من آخر حجوزاتنا' : 'Destinations from Cairo, from our recent bookings'}
-              </div>
-              <div className="mt-3">
-                {ROUTES.map((route, i) => (
-                  <div
-                    key={i}
-                    className={`flex items-center justify-between gap-3 py-2.5 ${
-                      i > 0 ? 'border-t border-dashed border-[#E3D6C1]' : ''
-                    }`}
-                  >
-                    <span className="flex items-center gap-2 text-[13.5px] font-extrabold text-[#16241E]">
-                      {isRtl ? 'القاهرة' : 'Cairo'}
-                      <ArrowLeft className="h-3.5 w-3.5 text-[#B4512E]" />
-                      {route.to[lang]}
-                    </span>
-                    <span className="text-[12px] text-[#6B7A72]">{route.airline[lang]}</span>
-                  </div>
-                ))}
-              </div>
+            <div className="mt-2">
+              {ROUTES.map((route, i) => (
+                <div
+                  key={i}
+                  className={`flex items-center justify-between gap-2 py-2 ${
+                    i > 0 ? 'border-t border-dashed border-[#E3D6C1]' : ''
+                  }`}
+                >
+                  <span className="flex items-center gap-1.5 text-[12.5px] font-extrabold text-[#16241E]">
+                    {isRtl ? 'القاهرة' : 'Cairo'}
+                    <ArrowLeft className="h-3 w-3 text-[#B4512E]" />
+                    {route.to[lang]}
+                  </span>
+                  <span className="text-[11px] text-[#6B7A72]">{route.airline[lang]}</span>
+                </div>
+              ))}
             </div>
           </div>
         </div>
