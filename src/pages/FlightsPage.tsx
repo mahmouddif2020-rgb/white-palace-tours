@@ -110,7 +110,7 @@ export const FlightsPage: React.FC = () => {
               {ROUTES.map((route, i) => (
                 <div
                   key={i}
-                  className={`flex items-center justify-between gap-2 py-2 ${
+                  className={`${i > 3 ? 'hidden lg:flex' : 'flex'} items-center justify-between gap-2 py-2 ${
                     i > 0 ? 'border-t border-dashed border-[#E3D6C1]' : ''
                   }`}
                 >
