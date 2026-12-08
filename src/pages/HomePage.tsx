@@ -5,7 +5,6 @@ import { PROGRAMME_GROUPS, type Programme } from '../data/programmes';
 import { SITE, VISAS_SHORT, FAQ_VISIBLE, wa, type L } from '../data/site';
 import { Header } from '../components/site/Header';
 import { Footer } from '../components/site/Footer';
-import { ServiceSlider } from '../components/site/ServiceSlider';
 import { HeroRotator } from '../components/site/HeroRotator';
 import {
   Credentials,
@@ -138,9 +137,6 @@ export const HomePage: React.FC = () => {
           </div>
         </div>
       </section>
-
-      {/* Services slider */}
-      <ServiceSlider />
 
       {/* Flights and visas block */}
       <section className="bg-[#FBF6EE] pb-12 lg:pb-16">
