@@ -9,34 +9,49 @@ const trustIcon = (name: string) => {
   return Globe2;
 };
 
-export const Credentials: React.FC = () => {
+export const Credentials: React.FC<{ onImage?: boolean }> = ({ onImage = false }) => {
   const { lang } = useLanguage();
+  const pill = onImage
+    ? 'border-white/30 bg-[#04170F]/55 text-white backdrop-blur-sm'
+    : 'border-[#EFE3D0] bg-white text-[#16241E] shadow-[0_2px_10px_-6px_rgba(22,36,30,0.25)]';
+  const mark = onImage ? 'text-white' : 'text-[#0E4A3C]';
   return (
     <div className="flex flex-wrap items-center gap-1.5 sm:gap-2.5">
-      <span className="inline-flex items-center gap-2 rounded-full border border-[#EFE3D0] bg-white px-3 py-1.5 text-[10.5px] font-bold text-[#16241E] shadow-[0_2px_10px_-6px_rgba(22,36,30,0.25)] sm:px-4 sm:py-2.5 sm:text-[12.5px]">
-        <span className="h-1.5 w-1.5 rounded-full bg-[#0E4A3C]" aria-hidden="true" />
+      <span className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-[10.5px] font-bold sm:px-4 sm:py-2.5 sm:text-[12.5px] ${pill}`}>
+        <span className={`h-1.5 w-1.5 rounded-full ${onImage ? 'bg-white' : 'bg-[#0E4A3C]'}`} aria-hidden="true" />
         {SITE.category[lang]}
       </span>
-      <span className="inline-flex items-center gap-2 rounded-full border border-[#EFE3D0] bg-white px-3 py-1.5 text-[10.5px] font-bold text-[#16241E] shadow-[0_2px_10px_-6px_rgba(22,36,30,0.25)] sm:px-4 sm:py-2.5 sm:text-[12.5px]">
-        <ShieldCheck className="h-3.5 w-3.5 text-[#0E4A3C]" />
+      <span className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-[10.5px] font-bold sm:px-4 sm:py-2.5 sm:text-[12.5px] ${pill}`}>
+        <ShieldCheck className={`h-3.5 w-3.5 ${mark}`} />
         {SITE.licence[lang]}
       </span>
     </div>
   );
 };
 
-export const TrustRow: React.FC<{ variant?: 'home' | 'flights' }> = ({ variant = 'home' }) => {
+export const TrustRow: React.FC<{ variant?: 'home' | 'flights'; onImage?: boolean }> = ({
+  variant = 'home',
+  onImage = false,
+}) => {
   const { lang } = useLanguage();
   const items = variant === 'home' ? TRUST_HOME : TRUST_FLIGHTS;
   return (
-    <div className="flex flex-wrap items-center gap-x-4 gap-y-2.5 border-t border-[#EFE3D0] pt-5">
+    <div className={`flex flex-wrap items-center gap-x-4 gap-y-2.5 border-t pt-5 ${onImage ? 'border-white/20' : 'border-[#EFE3D0]'}`}>
       {items.map((item, i) => {
         const Icon = trustIcon(item.icon);
         return (
           <div key={i} className="flex items-center gap-2">
-            {i > 0 && <span className="me-1 hidden h-4 w-px bg-[#E3D6C1] sm:block" aria-hidden="true" />}
-            <Icon className="h-4 w-4 shrink-0 text-[#0E4A3C]" />
-            <span className="whitespace-nowrap text-[11.5px] font-medium text-[#4C5C54] lg:text-[12px]">{item.text[lang]}</span>
+            {i > 0 && (
+              <span className={`me-1 hidden h-4 w-px sm:block ${onImage ? 'bg-white/25' : 'bg-[#E3D6C1]'}`} aria-hidden="true" />
+            )}
+            <Icon className={`h-4 w-4 shrink-0 ${onImage ? 'text-white/85' : 'text-[#0E4A3C]'}`} />
+            <span
+              className={`whitespace-nowrap text-[11.5px] font-medium lg:text-[12px] ${
+                onImage ? 'text-white/85' : 'text-[#4C5C54]'
+              }`}
+            >
+              {item.text[lang]}
+            </span>
           </div>
         );
       })}

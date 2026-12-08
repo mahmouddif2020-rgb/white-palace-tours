@@ -99,72 +99,81 @@ export const HomePage: React.FC = () => {
       <Header active="home" />
 
       {/* Hero */}
-      <section className="relative overflow-hidden bg-[#FBF6EE]">
-        <div className="absolute inset-y-0 start-0 hidden w-[56%] bg-[#FAF3E9] lg:block" aria-hidden="true" />
-        <div className="relative mx-auto grid max-w-[1300px] items-center gap-9 px-5 py-9 sm:px-8 lg:grid-cols-2 lg:gap-12 lg:py-16">
-          <div>
-            <Credentials />
+      <section className="relative isolate overflow-hidden bg-[#0E4A3C]">
+        <img
+          src={haramHero}
+          alt={
+            isRtl
+              ? 'الكعبة المشرفة والحرم المكي'
+              : 'The Kaaba and the Grand Mosque in Makkah'
+          }
+          className="absolute inset-0 h-full w-full object-cover object-center"
+        />
+        <div
+          className="absolute inset-0 bg-gradient-to-t from-[#04170F]/95 via-[#04170F]/60 to-[#04170F]/20"
+          aria-hidden="true"
+        />
+        <div
+          className="absolute inset-0 bg-gradient-to-l from-[#04170F]/70 via-transparent to-transparent"
+          aria-hidden="true"
+        />
 
-            <h1 className="mt-6 text-[31px] font-extrabold leading-[1.5] tracking-tight text-[#16241E] sm:text-[38px] lg:text-[44px] lg:leading-[1.45]">
+        <div className="relative mx-auto flex min-h-[600px] max-w-[1300px] flex-col justify-end px-5 pb-7 pt-20 sm:px-8 sm:pb-10 lg:min-h-[700px] lg:justify-center lg:pb-14">
+          <div className="max-w-[610px]">
+            <Credentials onImage />
+
+            <h1 className="mt-5 text-[30px] font-extrabold leading-[1.45] text-white sm:text-[38px] lg:text-[46px] lg:leading-[1.35]">
               {isRtl ? (
                 <>
-                  يقولنا 40 سنة بنرتب <span className="text-[#B4512E]">رحلة العمر</span>، وبنمشيها معاك
+                  يقولنا 40 سنة بنرتب <span className="text-[#E8A87C]">رحلة العمر</span>، وبنمشيها معاك
                   خطوة بخطوة.
                 </>
               ) : (
                 <>
-                  Forty years of arranging <span className="text-[#B4512E]">the trip of a lifetime</span>, and
+                  Forty years of arranging <span className="text-[#E8A87C]">the trip of a lifetime</span>, and
                   we walk it with you step by step.
                 </>
               )}
             </h1>
 
-            <p className="mt-5 max-w-[540px] text-[14.5px] leading-[2] text-[#4C5C54] lg:text-[15.5px]">
+            <p className="mt-4 max-w-[520px] text-[13.5px] leading-[1.95] text-white/85 sm:text-[15px]">
               {isRtl
                 ? 'حج وعمرة وتذاكر طيران وتأشيرات، من أول المكالمة لحد رجوعك بالسلام: تأشيرة، طيران، فنادق قريبة من الحرم، انتقالات، ومشرف من الشركة معاك في كل خطوة.'
                 : 'Hajj, Umrah, flight tickets and visas, from the first call to your safe return: visa, flights, hotels close to the Haram, transfers, and a guide from the company with you at every step.'}
             </p>
 
-            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <WaButton href={wa(isRtl ? 'استفسار عن العمرة' : 'Umrah enquiry')}>
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <WaButton
+                href={wa(isRtl ? 'استفسار عن العمرة' : 'Umrah enquiry')}
+                className="!bg-white !text-[#0E4A3C] hover:!bg-[#FBF6EE]"
+              >
                 {isRtl ? 'كلّمنا على واتساب' : 'Message us on WhatsApp'}
               </WaButton>
-              <OutlineButton href="#programmes">
+              <OutlineButton
+                href="#programmes"
+                className="!border-white/40 !bg-white/10 !text-white backdrop-blur-sm hover:!border-white/70"
+              >
                 {isRtl ? 'شوف برامج العمرة' : 'See the Umrah programmes'}
               </OutlineButton>
             </div>
 
-            <div className="mt-8">
-              <TrustRow variant="home" />
+            <div className="mt-7 hidden lg:block">
+              <TrustRow variant="home" onImage />
             </div>
           </div>
 
-          <div className="relative">
-            <div className="overflow-hidden rounded-[26px] border border-[#EFE3D0] shadow-[0_36px_70px_-45px_rgba(22,36,30,0.65)]">
-              <img
-                src={haramHero}
-                alt={
-                  isRtl
-                    ? 'الكعبة المشرفة والحرم المكي'
-                    : 'The Kaaba and the Grand Mosque in Makkah'
-                }
-                className="h-[300px] w-full object-cover sm:h-[380px] lg:h-[440px]"
-              />
+          <div className="mt-7 w-full rounded-2xl border border-white/20 bg-white/95 p-4 shadow-[0_20px_50px_-30px_rgba(4,23,15,0.9)] backdrop-blur-sm sm:max-w-[360px] lg:absolute lg:bottom-12 lg:end-8 lg:mt-0 lg:w-[330px] lg:p-5">
+            <div className="text-[11px] font-bold text-[#B4512E]">
+              {isRtl ? 'أقرب برنامج' : 'Next programme'}
             </div>
-
-            <div className="absolute bottom-4 end-4 w-[calc(100%-2rem)] rounded-2xl border border-[#EFE3D0] bg-white/97 p-4 shadow-[0_18px_40px_-24px_rgba(22,36,30,0.45)] backdrop-blur-sm sm:bottom-6 sm:end-6 sm:w-[72%] sm:p-5">
-              <div className="text-[11px] font-bold text-[#B4512E]">
-                {isRtl ? 'أقرب برنامج' : 'Next programme'}
-              </div>
-              <div className="mt-1 text-[15.5px] font-extrabold text-[#16241E]">
-                {isRtl ? 'عمرة يناير 2027' : 'Umrah, January 2027'}
-              </div>
-              <div className="mt-1 text-[11.5px] text-[#5B6A62]">
-                {featured.name[lang].replace(isRtl ? 'مستوى ' : '', '')} · {staysLine}
-              </div>
-              <div className="mt-1 text-[10.5px] text-[#8A958F]">
-                {isRtl ? 'من جداول الشركة' : 'From our programme sheets'}
-              </div>
+            <div className="mt-1 text-[15.5px] font-extrabold text-[#16241E]">
+              {isRtl ? 'عمرة يناير 2027' : 'Umrah, January 2027'}
+            </div>
+            <div className="mt-1 text-[11.5px] text-[#5B6A62]">
+              {featured.name[lang].replace(isRtl ? 'مستوى ' : '', '')} · {staysLine}
+            </div>
+            <div className="mt-1 text-[10.5px] text-[#8A958F]">
+              {isRtl ? 'من جداول الشركة' : 'From our programme sheets'}
             </div>
           </div>
         </div>
