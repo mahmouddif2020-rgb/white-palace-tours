@@ -16,8 +16,12 @@
 @layer base {
   body {
     font-family: var(--font-sans);
-    color: #1c1917;
-    background-color: #faf9f6;
+    color: #16241e;
+    background-color: #fbf6ee;
+  }
+
+  html {
+    background-color: #fbf6ee;
   }
 
   h1, h2, h3, .font-serif-luxury {

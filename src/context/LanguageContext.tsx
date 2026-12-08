@@ -39,9 +39,21 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   useEffect(() => {
     document.documentElement.lang = lang;
     document.documentElement.dir = isRtl ? 'rtl' : 'ltr';
-    document.title = isRtl
-      ? 'وايت بالاس للسياحة | حج وعمرة وتذاكر طيران وتأشيرات'
-      : 'White Palace Tours | Hajj, Umrah, flight tickets and visas';
+    let onFlights = false;
+    try {
+      onFlights = /^\/flights(\/|$)/.test(window.location.pathname);
+    } catch {
+      onFlights = false;
+    }
+    if (onFlights) {
+      document.title = isRtl
+        ? 'تذاكر طيران من القاهرة | وايت بالاس للسياحة'
+        : 'Flight tickets from Cairo | White Palace Tours';
+    } else {
+      document.title = isRtl
+        ? 'وايت بالاس للسياحة | حج وعمرة وتذاكر طيران وتأشيرات'
+        : 'White Palace Tours | Hajj, Umrah, flight tickets and visas';
+    }
   }, [lang, isRtl]);
 
   const setLang = (newLang: Language) => {
@@ -52,9 +64,16 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       // Ignore storage write errors
     }
     try {
-      const base = window.location.pathname.replace(/\/en\/?$/, '/').replace(/\/ar\/?$/, '/');
-      const nextPath = newLang === 'en' ? `${base.replace(/\/$/, '')}/en/` : base;
-      window.history.replaceState(null, '', nextPath + window.location.search + window.location.hash);
+      // The flights page has its own path, so only the home page carries the /en/ segment.
+      if (!/^\/flights(\/|$)/.test(window.location.pathname)) {
+        const base = window.location.pathname.replace(/\/en\/?$/, '/').replace(/\/ar\/?$/, '/');
+        const nextPath = newLang === 'en' ? `${base.replace(/\/$/, '')}/en/` : base;
+        window.history.replaceState(
+          null,
+          '',
+          nextPath + window.location.search + window.location.hash,
+        );
+      }
     } catch {
       // Ignore history errors
     }

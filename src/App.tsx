@@ -5,12 +5,14 @@
 
 import React from 'react';
 import { LanguageProvider } from './context/LanguageContext';
-import { MainWebsite } from './components/MainWebsite';
+import { HomePage } from './pages/HomePage';
+import { FlightsPage } from './pages/FlightsPage';
+
+const isFlightsPage =
+  typeof window !== 'undefined' && /^\/flights(\/|$)/.test(window.location.pathname);
 
 export default function App() {
   return (
-    <LanguageProvider>
-      <MainWebsite />
-    </LanguageProvider>
+    <LanguageProvider>{isFlightsPage ? <FlightsPage /> : <HomePage />}</LanguageProvider>
   );
 }
