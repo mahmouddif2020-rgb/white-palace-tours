@@ -6,6 +6,7 @@ import { SITE, VISAS_SHORT, FAQ_VISIBLE, wa, type L } from '../data/site';
 import { Header } from '../components/site/Header';
 import { Footer } from '../components/site/Footer';
 import { ServiceSlider } from '../components/site/ServiceSlider';
+import { HeroRotator } from '../components/site/HeroRotator';
 import {
   Credentials,
   TrustRow,
@@ -15,7 +16,6 @@ import {
   AirlineChips,
   CheckList,
 } from '../components/site/Bits';
-import haramHero from '../assets/images/haram-hero-2026.jpg';
 
 const SHORT_CITY: Record<string, string> = {
   'مكة المكرمة': 'مكة',
@@ -99,70 +99,9 @@ export const HomePage: React.FC = () => {
       <Header active="home" />
 
       {/* Hero */}
-      <section className="relative isolate overflow-hidden bg-[#0E4A3C]">
-        <img
-          src={haramHero}
-          alt={
-            isRtl
-              ? 'الكعبة المشرفة والحرم المكي'
-              : 'The Kaaba and the Grand Mosque in Makkah'
-          }
-          className="absolute inset-0 h-full w-full object-cover object-center"
-        />
-        <div
-          className="absolute inset-0 bg-gradient-to-t from-[#04170F]/95 via-[#04170F]/60 to-[#04170F]/20"
-          aria-hidden="true"
-        />
-        <div
-          className="absolute inset-0 bg-gradient-to-l from-[#04170F]/70 via-transparent to-transparent"
-          aria-hidden="true"
-        />
-
-        <div className="relative mx-auto flex min-h-[600px] max-w-[1300px] flex-col justify-end px-5 pb-7 pt-20 sm:px-8 sm:pb-10 lg:min-h-[700px] lg:justify-center lg:pb-14">
-          <div className="max-w-[610px]">
-            <Credentials onImage />
-
-            <h1 className="mt-5 text-[30px] font-extrabold leading-[1.45] text-white sm:text-[38px] lg:text-[46px] lg:leading-[1.35]">
-              {isRtl ? (
-                <>
-                  يقولنا 40 سنة بنرتب <span className="text-[#E8A87C]">رحلة العمر</span>، وبنمشيها معاك
-                  خطوة بخطوة.
-                </>
-              ) : (
-                <>
-                  Forty years of arranging <span className="text-[#E8A87C]">the trip of a lifetime</span>, and
-                  we walk it with you step by step.
-                </>
-              )}
-            </h1>
-
-            <p className="mt-4 max-w-[520px] text-[13.5px] leading-[1.95] text-white/85 sm:text-[15px]">
-              {isRtl
-                ? 'حج وعمرة وتذاكر طيران وتأشيرات، من أول المكالمة لحد رجوعك بالسلام: تأشيرة، طيران، فنادق قريبة من الحرم، انتقالات، ومشرف من الشركة معاك في كل خطوة.'
-                : 'Hajj, Umrah, flight tickets and visas, from the first call to your safe return: visa, flights, hotels close to the Haram, transfers, and a guide from the company with you at every step.'}
-            </p>
-
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <WaButton
-                href={wa(isRtl ? 'استفسار عن العمرة' : 'Umrah enquiry')}
-                className="!bg-white !text-[#0E4A3C] hover:!bg-[#FBF6EE]"
-              >
-                {isRtl ? 'كلّمنا على واتساب' : 'Message us on WhatsApp'}
-              </WaButton>
-              <OutlineButton
-                href="#programmes"
-                className="!border-white/40 !bg-white/10 !text-white backdrop-blur-sm hover:!border-white/70"
-              >
-                {isRtl ? 'شوف برامج العمرة' : 'See the Umrah programmes'}
-              </OutlineButton>
-            </div>
-
-            <div className="mt-7 hidden lg:block">
-              <TrustRow variant="home" onImage />
-            </div>
-          </div>
-
-          <div className="mt-7 w-full rounded-2xl border border-white/20 bg-white/95 p-4 shadow-[0_20px_50px_-30px_rgba(4,23,15,0.9)] backdrop-blur-sm sm:max-w-[360px] lg:absolute lg:bottom-12 lg:end-8 lg:mt-0 lg:w-[330px] lg:p-5">
+      <HeroRotator
+        card={
+          <>
             <div className="text-[11px] font-bold text-[#B4512E]">
               {isRtl ? 'أقرب برنامج' : 'Next programme'}
             </div>
@@ -175,9 +114,9 @@ export const HomePage: React.FC = () => {
             <div className="mt-1 text-[10.5px] text-[#8A958F]">
               {isRtl ? 'من جداول الشركة' : 'From our programme sheets'}
             </div>
-          </div>
-        </div>
-      </section>
+          </>
+        }
+      />
 
       {/* Programmes */}
       <section id="programmes" className="scroll-mt-24 bg-[#FBF6EE] py-12 lg:py-16">
