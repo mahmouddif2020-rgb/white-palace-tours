@@ -83,6 +83,24 @@ const server = await createServer({
 });
 
 try {
+    // Vite hashes bundled assets (e.g. /assets/umrah-kaaba-2026-D4yM8tjE.jpg), but the
+  // dev-mode SSR render emits the source paths (/src/assets/images/....jpg), which do
+  // not exist in dist/ and fall through to the index.html rewrite. Map every source
+  // asset path in the prerendered HTML to its built file so images load for crawlers
+  // and before the client bundle mounts.
+  const builtAssets = fs.existsSync(path.join(dist, 'assets'))
+    ? fs.readdirSync(path.join(dist, 'assets'))
+    : [];
+  const assetByName = new Map();
+  for (const file of builtAssets) {
+    const m = file.match(/^(.+)-[A-Za-z0-9_-]{8}\.([^.]+)$/);
+    if (m) assetByName.set(`${m[1]}.${m[2]}`, `/assets/${file}`);
+  }
+  const fixAssetUrls = (html) =>
+    html.replace(/\/src\/assets\/([^"'\s)]+)/g, (match, rel) => {
+      const name = rel.split('/').pop();
+      return assetByName.get(name) ?? match;
+    });
   const ctx = await server.ssrLoadModule('/src/context/LanguageContext.tsx');
   const home = await server.ssrLoadModule('/src/pages/HomePage.tsx');
   const flights = await server.ssrLoadModule('/src/pages/FlightsPage.tsx');
@@ -90,13 +108,13 @@ try {
     React.createElement(ctx.LanguageProvider, null, React.createElement(page));
 
   const homeMarkup = renderToString(wrap(home.HomePage));
-  fs.writeFileSync(path.join(dist, 'index.html'), withRoot(template, homeMarkup));
+  fs.writeFileSync(path.join(dist, 'index.html'), fixAssetUrls(withRoot(template, homeMarkup)));
   console.log(`prerendered home page: ${homeMarkup.length} bytes of HTML`);
 
   const flightsMarkup = renderToString(wrap(flights.FlightsPage));
   const flightsHtml = withRoot(applyHead(template, FLIGHTS_HEAD), flightsMarkup);
   fs.mkdirSync(path.join(dist, 'flights'), {recursive: true});
-  fs.writeFileSync(path.join(dist, 'flights', 'index.html'), flightsHtml);
+  fs.writeFileSync(path.join(dist, 'flights', 'index.html'), fixAssetUrls(flightsHtml));
   console.log(`prerendered flights page: ${flightsMarkup.length} bytes of HTML`);
 } finally {
   await server.close();
