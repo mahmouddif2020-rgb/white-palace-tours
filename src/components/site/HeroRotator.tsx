@@ -3,16 +3,38 @@ import { ArrowLeft, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { wa } from '../../data/site';
 import { Credentials, TrustRow, WaButton, OutlineButton } from './Bits';
-import umrahImg from '../../assets/images/umrah-kaaba-2026.jpg';
-import hajjImg from '../../assets/images/hajj-2026.jpg';
-import flightsImg from '../../assets/images/flight-hero-2026.jpg';
-import visasImg from '../../assets/images/passport-2026.jpg';
+import flights800 from '../../assets/images/flight-hero-2026-800.webp';
+import flights1200 from '../../assets/images/flight-hero-2026-1200.webp';
+import flights1600 from '../../assets/images/flight-hero-2026-1600.webp';
+import umrah800 from '../../assets/images/umrah-kaaba-2026-800.webp';
+import umrah1200 from '../../assets/images/umrah-kaaba-2026-1200.webp';
+import umrah1500 from '../../assets/images/umrah-kaaba-2026-1500.webp';
+import hajj800 from '../../assets/images/hajj-2026-800.webp';
+import hajj1200 from '../../assets/images/hajj-2026-1200.webp';
+import hajj1600 from '../../assets/images/hajj-2026-1600.webp';
+import visas800 from '../../assets/images/passport-2026-800.webp';
+import visas1000 from '../../assets/images/passport-2026-1000.webp';
+
+interface HeroImage {
+  src: string;
+  srcSet: string;
+}
+
+const set = (pairs: [string, number][]) => pairs.map(([url, w]) => `${url} ${w}w`).join(', ');
+
+// WebP at the sizes the full-width hero is actually displayed at; the browser picks one.
+const HERO_IMAGE: Record<string, HeroImage> = {
+  flights: { src: flights1200, srcSet: set([[flights800, 800], [flights1200, 1200], [flights1600, 1600]]) },
+  umrah: { src: umrah1200, srcSet: set([[umrah800, 800], [umrah1200, 1200], [umrah1500, 1500]]) },
+  hajj: { src: hajj1200, srcSet: set([[hajj800, 800], [hajj1200, 1200], [hajj1600, 1600]]) },
+  visas: { src: visas1000, srcSet: set([[visas800, 800], [visas1000, 1000]]) },
+};
 
 const accent = (t: string) => <span className="text-[#E8A87C]">{t}</span>;
 
 interface HeroSlide {
   key: string;
-  img: string;
+  image: HeroImage;
   alt: string;
   head: React.ReactNode;
   body: string;
@@ -27,12 +49,31 @@ export const HeroRotator: React.FC<{ card?: React.ReactNode }> = ({ card }) => {
   const { isRtl } = useLanguage();
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
+  // Only the first hero image is in the initial HTML. The other three mount once
+  // that one has loaded (or after a short fallback delay), so the page paints
+  // without downloading four full-width photos at once.
+  const [restReady, setRestReady] = useState(false);
 
   const slides: HeroSlide[] = isRtl
     ? [
         {
+          key: 'flights',
+          image: HERO_IMAGE.flights,
+          alt: 'طائرة فوق السحاب في رحلة من القاهرة',
+          head: (
+            <>
+              بنحجز لك {accent('تذكرة الطيران')} على الخطوط اللي بنحجز عليها فعلاً، بأوقات وأسعار واضحة.
+            </>
+          ),
+          body:
+            'تذاكر من القاهرة لكل الوجهات، بنقولك السعر قبل الحجز وبنتابع معاك التعديل والإلغاء لو حصل أي تغيير في خطتك.',
+          href: '/flights',
+          cta: 'صفحة الطيران',
+          enquiry: 'استفسار عن تذكرة طيران',
+        },
+        {
           key: 'umrah',
-          img: umrahImg,
+          image: HERO_IMAGE.umrah,
           alt: 'الكعبة المشرفة وسط الحرم المكي',
           head: (
             <>
@@ -47,7 +88,7 @@ export const HeroRotator: React.FC<{ card?: React.ReactNode }> = ({ card }) => {
         },
         {
           key: 'hajj',
-          img: hajjImg,
+          image: HERO_IMAGE.hajj,
           alt: 'جبل عرفات والحجاج في يوم الحج',
           head: (
             <>
@@ -61,23 +102,8 @@ export const HeroRotator: React.FC<{ card?: React.ReactNode }> = ({ card }) => {
           enquiry: 'استفسار عن الحج',
         },
         {
-          key: 'flights',
-          img: flightsImg,
-          alt: 'طائرة فوق السحاب في رحلة من القاهرة',
-          head: (
-            <>
-              بنحجز لك {accent('تذكرة الطيران')} على الخطوط اللي بنحجز عليها فعلاً، بأوقات وأسعار واضحة.
-            </>
-          ),
-          body:
-            'تذاكر من القاهرة لكل الوجهات، بنقولك السعر قبل الحجز وبنتابع معاك التعديل والإلغاء لو حصل أي تغيير في خطتك.',
-          href: '/flights',
-          cta: 'صفحة الطيران',
-          enquiry: 'استفسار عن تذكرة طيران',
-        },
-        {
           key: 'visas',
-          img: visasImg,
+          image: HERO_IMAGE.visas,
           alt: 'جواز سفر وأختام دخول على خريطة',
           head: (
             <>
@@ -93,8 +119,24 @@ export const HeroRotator: React.FC<{ card?: React.ReactNode }> = ({ card }) => {
       ]
     : [
         {
+          key: 'flights',
+          image: HERO_IMAGE.flights,
+          alt: 'An aircraft above the clouds',
+          head: (
+            <>
+              We book {accent('your ticket')} on the airlines we actually use, with clear times and
+              fares.
+            </>
+          ),
+          body:
+            'Tickets from Cairo to every destination. You hear the fare before you book, and we stay with you through changes and cancellations.',
+          href: '/flights',
+          cta: 'Flights page',
+          enquiry: 'Flight ticket enquiry',
+        },
+        {
           key: 'umrah',
-          img: umrahImg,
+          image: HERO_IMAGE.umrah,
           alt: 'The Kaaba inside the Grand Mosque in Makkah',
           head: (
             <>
@@ -110,7 +152,7 @@ export const HeroRotator: React.FC<{ card?: React.ReactNode }> = ({ card }) => {
         },
         {
           key: 'hajj',
-          img: hajjImg,
+          image: HERO_IMAGE.hajj,
           alt: 'Mount Arafat and pilgrims during Hajj',
           head: (
             <>
@@ -125,24 +167,8 @@ export const HeroRotator: React.FC<{ card?: React.ReactNode }> = ({ card }) => {
           enquiry: 'Hajj enquiry',
         },
         {
-          key: 'flights',
-          img: flightsImg,
-          alt: 'An aircraft above the clouds',
-          head: (
-            <>
-              We book {accent('your ticket')} on the airlines we actually use, with clear times and
-              fares.
-            </>
-          ),
-          body:
-            'Tickets from Cairo to every destination. You hear the fare before you book, and we stay with you through changes and cancellations.',
-          href: '/flights',
-          cta: 'Flights page',
-          enquiry: 'Flight ticket enquiry',
-        },
-        {
           key: 'visas',
-          img: visasImg,
+          image: HERO_IMAGE.visas,
           alt: 'A passport with entry stamps on a map',
           head: (
             <>
@@ -176,6 +202,13 @@ export const HeroRotator: React.FC<{ card?: React.ReactNode }> = ({ card }) => {
     return () => window.clearInterval(id);
   }, [paused, count]);
 
+  useEffect(() => {
+    if (restReady) return;
+    if (typeof window === 'undefined') return;
+    const id = window.setTimeout(() => setRestReady(true), 2500);
+    return () => window.clearTimeout(id);
+  }, [restReady]);
+
   const slide = slides[active];
 
   return (
@@ -188,17 +221,28 @@ export const HeroRotator: React.FC<{ card?: React.ReactNode }> = ({ card }) => {
       aria-roledescription="carousel"
       aria-label={isRtl ? 'خدمات الشركة' : 'Our services'}
     >
-      {slides.map((s, i) => (
-        <img
-          key={s.key}
-          src={s.img}
-          alt={i === active ? s.alt : ''}
-          aria-hidden={i === active ? undefined : 'true'}
-          className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-[900ms] ease-out ${
-            i === active ? 'opacity-100' : 'opacity-0'
-          }`}
-        />
-      ))}
+      {slides.map((s, i) => {
+        if (i > 0 && !restReady) return null;
+        const isFirst = i === 0;
+        return (
+          <img
+            key={s.key}
+            src={s.image.src}
+            srcSet={s.image.srcSet}
+            sizes="100vw"
+            alt={i === active ? s.alt : ''}
+            aria-hidden={i === active ? undefined : 'true'}
+            loading={isFirst ? 'eager' : 'lazy'}
+            fetchPriority={isFirst ? 'high' : 'low'}
+            decoding={isFirst ? undefined : 'async'}
+            onLoad={isFirst ? () => setRestReady(true) : undefined}
+            onError={isFirst ? () => setRestReady(true) : undefined}
+            className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-[900ms] ease-out ${
+              i === active ? 'opacity-100' : 'opacity-0'
+            }`}
+          />
+        );
+      })}
 
       <div
         className="absolute inset-0 bg-gradient-to-t from-[#04170F]/95 via-[#04170F]/70 to-[#04170F]/40"
@@ -248,7 +292,7 @@ export const HeroRotator: React.FC<{ card?: React.ReactNode }> = ({ card }) => {
           </div>
         </div>
 
-        {card && active === 0 && (
+        {card && slide.key === 'umrah' && (
           <div className="mt-7 w-full rounded-2xl border border-white/20 bg-white/95 p-4 shadow-[0_20px_50px_-30px_rgba(4,23,15,0.9)] backdrop-blur-sm sm:max-w-[360px] lg:absolute lg:bottom-12 lg:end-8 lg:mt-0 lg:w-[330px] lg:p-5">
             {card}
           </div>

@@ -107,8 +107,26 @@ try {
   const wrap = (page) =>
     React.createElement(ctx.LanguageProvider, null, React.createElement(page));
 
+  // The first hero image is the largest thing above the fold. React renders it with
+  // fetchpriority="high" and also emits a preload hint for it, but that hint has no
+  // href, so rebuild it as a proper preload and put it in the head of the home page
+  // only (the flights page does not use the hero rotator).
+  const homePreload = (html) => {
+    const re = /<link rel="preload" as="image" imageSrcSet="([^"]+)" imageSizes="([^"]+)" fetchPriority="high"\s*\/>/;
+    const m = html.match(re);
+    if (!m) return html;
+    const srcset = m[1];
+    const sizes = m[2];
+    const href = srcset.split(',')[0].trim().split(/\s+/)[0];
+    const tag = `<link rel="preload" as="image" href="${href}" imagesrcset="${srcset}" imagesizes="${sizes}" fetchpriority="high" />`;
+    return html.replace(m[0], '').replace('</head>', `    ${tag}\n  </head>`);
+  };
+
   const homeMarkup = renderToString(wrap(home.HomePage));
-  fs.writeFileSync(path.join(dist, 'index.html'), fixAssetUrls(withRoot(template, homeMarkup)));
+  fs.writeFileSync(
+    path.join(dist, 'index.html'),
+    homePreload(fixAssetUrls(withRoot(template, homeMarkup))),
+  );
   console.log(`prerendered home page: ${homeMarkup.length} bytes of HTML`);
 
   const flightsMarkup = renderToString(wrap(flights.FlightsPage));
