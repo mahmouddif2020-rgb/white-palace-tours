@@ -241,6 +241,12 @@ export const HomePage: React.FC = () => {
               </div>
             ))}
           </div>
+          <a
+            href="/faq.html"
+            className="mt-6 inline-block text-[14px] font-extrabold text-[#0E4A3C] underline decoration-[#B4512E] decoration-2 underline-offset-4"
+          >
+            {isRtl ? 'شوف كل الأسئلة الشائعة' : 'See all frequently asked questions'}
+          </a>
         </div>
       </section>
 
@@ -254,8 +260,8 @@ export const HomePage: React.FC = () => {
               </h2>
               <p className="mt-2.5 max-w-[460px] text-[13.5px] leading-relaxed text-white/80">
                 {isRtl
-                  ? 'فريق الشركة بيرد عليك خلال مواعيد العمل، من 10 الصبح لـ 7 بالليل، السبت للخميس.'
-                  : 'Our team answers during working hours, 10 am to 7 pm, Saturday to Thursday.'}
+                  ? 'فريق الشركة بيرد عليك خلال مواعيد العمل، من 10 الصبح لـ 6 بالليل، السبت للخميس.'
+                  : 'Our team answers during working hours, 10 am to 6 pm, Saturday to Thursday.'}
               </p>
               <div className="mt-5 flex flex-col gap-2.5 text-[13px] text-white/90">
                 <span className="flex items-center gap-2">

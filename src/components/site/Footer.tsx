@@ -89,6 +89,11 @@ export const Footer: React.FC = () => {
                     {isRtl ? 'كل المقالات' : 'All articles'}
                   </a>
                 </li>
+                <li>
+                  <a href="/faq.html" className="text-[13px] font-bold text-[#3B4A43] transition hover:text-[#0E4A3C]">
+                    {isRtl ? 'الأسئلة الشائعة' : 'FAQ'}
+                  </a>
+                </li>
               </ul>
             </div>
 

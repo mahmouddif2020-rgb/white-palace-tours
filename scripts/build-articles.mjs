@@ -269,3 +269,18 @@ for (const article of articles.values()) transformArticle(article);
   fs.writeFileSync(file, html);
   console.log(`articles index assembled: ${slugs.length} cards`);
 }
+
+// /faq.html: same shared header/footer/CSS/GTM injection.
+{
+  const file = path.join(dist, 'faq.html');
+  let html = fs.readFileSync(file, 'utf8');
+  if (!html.includes('GTM-PDVDMM6P')) html = html.replace(/<head>/, `<head>\n${GTM}`);
+  if (!html.includes('data-wp-shared-layout')) {
+    html = html.replace('</head>', `<style data-wp-shared-layout>\n${sharedCss}\n</style>\n</head>`);
+  }
+  html = html
+    .replace('<!--WP_SHARED_HEADER-->', header)
+    .replace('<!--WP_SHARED_FOOTER-->', footer);
+  fs.writeFileSync(file, html);
+  console.log('faq page assembled');
+}

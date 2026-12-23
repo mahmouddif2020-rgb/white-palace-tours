@@ -16,7 +16,7 @@ export const SITE = {
     ar: '1363 شارع الخزان، المجاورة السادسة، الحي الرابع، مدينة 6 أكتوبر، الجيزة',
     en: '1363 Khazan Street, Neighbourhood 6, District 4, 6th of October, Giza',
   } as L,
-  hours: { ar: 'السبت – الخميس، 10 صباحاً – 7 مساءً', en: 'Saturday – Thursday, 10 am – 7 pm' } as L,
+  hours: { ar: 'السبت – الخميس، 10 صباحاً – 6 مساءً', en: 'Saturday – Thursday, 10 am – 6 pm' } as L,
   licence: { ar: 'ترخيص وزارة السياحة 476', en: 'Ministry of Tourism licence 476' } as L,
   category: { ar: 'شركة سياحة فئة (أ)', en: 'Category (A) tourism company' } as L,
   mapsUrl:
@@ -181,7 +181,7 @@ export const FAQ_VISIBLE: { q: L; a: L }[] = [
   {
     q: { ar: 'هل يمكننا زيارة مكتبكم؟', en: 'Can we visit your office?' },
     a: {
-      ar: 'أيوه، يسعدنا استقبالك في مكتبنا: 1363 شارع الخزان، المجاورة السادسة، الحي الرابع، مدينة 6 أكتوبر، الجيزة. مواعيد العمل من 10 الصبح لـ 7 بالليل، السبت للخميس، والجمعة إجازة. كلّمنا على 01281755591 قبل ما تيجي.',
+      ar: 'أيوه، يسعدنا استقبالك في مكتبنا: 1363 شارع الخزان، المجاورة السادسة، الحي الرابع، مدينة 6 أكتوبر، الجيزة. مواعيد العمل من 10 الصبح لـ 6 بالليل، السبت للخميس، والجمعة إجازة. كلّمنا على 01281755591 قبل ما تيجي.',
       en: 'Yes, you are welcome at our office: 1363 Khazan Street, Neighbourhood 6, District 4, 6th of October, Giza. Open 10 am to 7 pm, Saturday to Thursday, closed Friday. Call 01281755591 before you come.',
     },
   },

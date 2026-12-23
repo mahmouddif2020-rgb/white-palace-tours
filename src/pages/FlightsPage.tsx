@@ -226,6 +226,17 @@ export const FlightsPage: React.FC = () => {
         </div>
       </section>
 
+      <section className="bg-[#FBF6EE] pb-14">
+        <div className="mx-auto max-w-[1300px] px-5 text-center sm:px-8">
+          <a
+            href="/faq.html"
+            className="text-[14px] font-extrabold text-[#0E4A3C] underline decoration-[#B4512E] decoration-2 underline-offset-4"
+          >
+            {isRtl ? 'شوف كل الأسئلة الشائعة' : 'See all frequently asked questions'}
+          </a>
+        </div>
+      </section>
+
       <Footer />
     </div>
   );
