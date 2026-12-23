@@ -107,8 +107,8 @@ export const VISA_CARDS: { icon: string; title: L; body: L }[] = [
     icon: 'docs',
     title: { ar: 'المستندات', en: 'Documents' },
     body: {
-      ar: 'جواز صالح سنة، صورة بخلفية بيضاء، شهادة صحية، وتصريح سفر للذكور في سن التجديد.',
-      en: 'A passport valid for a year, a photo on a white background, a health certificate, and a travel permit for men of conscription age.',
+      ar: 'جواز صالح لمدة 6 شهور، صورة بخلفية بيضاء، شهادة صحية، وتصريح سفر للذكور في سن التجديد.',
+      en: 'A passport valid for 6 months, a photo on a white background, a health certificate, and a travel permit for men of conscription age.',
     },
   },
   {

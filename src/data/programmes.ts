@@ -179,13 +179,13 @@ export const PROGRAMME_GROUPS: ProgrammeGroup[] = [
     },
     documents: {
       ar: [
-        'جواز سفر صالح لمدة سنة',
+        'جواز سفر صالح لمدة 6 شهور',
         'صورة شخصية بخلفية بيضاء',
         'شهادة صحية',
         'تصريح سفر للذكور في سن التجنيد',
       ],
       en: [
-        'Passport valid for one year',
+        'Passport valid for 6 months',
         'Personal photo with a white background',
         'Health certificate',
         'Travel permit for men of conscription age',
@@ -269,13 +269,13 @@ export const PROGRAMME_GROUPS: ProgrammeGroup[] = [
     },
     documents: {
       ar: [
-        'جواز سفر صالح لمدة سنة من تاريخ السفر',
+        'جواز سفر صالح لمدة 6 شهور من تاريخ السفر',
         'صورة شخصية بخلفية بيضاء',
         'شهادة صحية',
         'تصريح سفر للذكور في سن التجنيد',
       ],
       en: [
-        'Passport valid for one year from the travel date',
+        'Passport valid for 6 months from the travel date',
         'Personal photo with a white background',
         'Health certificate',
         'Travel permit for men of conscription age',
