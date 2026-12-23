@@ -63,7 +63,12 @@ function applyHead(html, {title, description, canonical, breadcrumb}) {
   );
   if (breadcrumb) {
     const block = `<script type="application/ld+json">\n${JSON.stringify(breadcrumb, null, 2)}\n    </script>`;
+    // The template carries the homepage FAQPage and TravelAgency blocks.
+    // A service page keeps neither duplicate: FAQ is homepage-only, and the
+    // business entity is referenced by @id instead of repeated.
+    const orgRef = `<script type="application/ld+json">\n${JSON.stringify({'@context': 'https://schema.org', '@id': 'https://www.whitepalacetours.com/#organization'}, null, 2)}\n    </script>`;
     out = out.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, block);
+    out = out.replace(/<script type="application\/ld\+json">(?:(?!<\/script>)[\s\S])*?"@type": "TravelAgency"(?:(?!<\/script>)[\s\S])*?<\/script>/, orgRef);
   }
   return out;
 }

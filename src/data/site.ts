@@ -13,8 +13,8 @@ export const SITE = {
   phoneDisplay: { ar: '0128 175 5591', en: '0128 175 5591' } as L,
   email: 'info@whitepalacetours.com',
   address: {
-    ar: 'الحي الرابع، المجاورة السادسة، عمارة 1363، مدينة 6 أكتوبر، الجيزة',
-    en: 'District 4, Neighbourhood 6, Building 1363, 6th of October, Giza',
+    ar: '1363 شارع الخزان، المجاورة السادسة، الحي الرابع، مدينة 6 أكتوبر، الجيزة',
+    en: '1363 Khazan Street, Neighbourhood 6, District 4, 6th of October, Giza',
   } as L,
   hours: { ar: 'السبت – الخميس، 10 صباحاً – 7 مساءً', en: 'Saturday – Thursday, 10 am – 7 pm' } as L,
   licence: { ar: 'ترخيص وزارة السياحة 476', en: 'Ministry of Tourism licence 476' } as L,
@@ -40,6 +40,7 @@ export const NAV_ITEMS: NavItem[] = [
   { href: '/umrah.html', key: 'hajj', label: { ar: 'حج', en: 'Hajj' } },
   { href: '/#programmes', key: 'umrah', label: { ar: 'عمرة', en: 'Umrah' } },
   { href: '/visas.html', key: 'visas', label: { ar: 'تأشيرات', en: 'Visas' } },
+  { href: '/articles.html', key: 'articles', label: { ar: 'المقالات', en: 'Articles' } },
   { href: '/#about', key: 'about', label: { ar: 'من نحن', en: 'About' } },
   { href: '/#contact', key: 'contact', label: { ar: 'اتصل بنا', en: 'Contact' } },
 ];
@@ -180,8 +181,8 @@ export const FAQ_VISIBLE: { q: L; a: L }[] = [
   {
     q: { ar: 'هل يمكننا زيارة مكتبكم؟', en: 'Can we visit your office?' },
     a: {
-      ar: 'أيوه، يسعدنا استقبالك في مكتبنا: الحي الرابع، المجاورة السادسة، عمارة 1363، مدينة 6 أكتوبر، الجيزة. مواعيد العمل من 10 الصبح لـ 7 بالليل، السبت للخميس، والجمعة إجازة. كلّمنا على 01281755591 قبل ما تيجي.',
-      en: 'Yes, you are welcome at our office: District 4, Neighbourhood 6, Building 1363, 6th of October, Giza. Open 10 am to 7 pm, Saturday to Thursday, closed Friday. Call 01281755591 before you come.',
+      ar: 'أيوه، يسعدنا استقبالك في مكتبنا: 1363 شارع الخزان، المجاورة السادسة، الحي الرابع، مدينة 6 أكتوبر، الجيزة. مواعيد العمل من 10 الصبح لـ 7 بالليل، السبت للخميس، والجمعة إجازة. كلّمنا على 01281755591 قبل ما تيجي.',
+      en: 'Yes, you are welcome at our office: 1363 Khazan Street, Neighbourhood 6, District 4, 6th of October, Giza. Open 10 am to 7 pm, Saturday to Thursday, closed Friday. Call 01281755591 before you come.',
     },
   },
 ];

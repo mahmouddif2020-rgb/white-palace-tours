@@ -84,6 +84,11 @@ export const Footer: React.FC = () => {
                     </a>
                   </li>
                 ))}
+                <li>
+                  <a href="/articles.html" className="text-[13px] font-bold text-[#3B4A43] transition hover:text-[#0E4A3C]">
+                    {isRtl ? 'كل المقالات' : 'All articles'}
+                  </a>
+                </li>
               </ul>
             </div>
 
@@ -132,7 +137,7 @@ export const Footer: React.FC = () => {
 
         <div className="mt-10 flex flex-col gap-2 border-t border-[#EFE3D0] pt-6 text-[12px] text-[#7A8781] sm:flex-row sm:items-center sm:justify-between">
           <span>
-            © {new Date().getFullYear()} {isRtl ? 'وايت بالاس للسياحة' : 'White Palace Tourism'} ·{' '}
+            © {new Date().getFullYear()} {isRtl ? 'وايت بالاس للسياحة' : 'White Palace Tours'} ·{' '}
             {SITE.licence[lang]}
           </span>
           <span>
@@ -141,6 +146,16 @@ export const Footer: React.FC = () => {
               : 'Dates and hotels are from our programme sheets — details on WhatsApp.'}
           </span>
         </div>
+        <p className="mt-2 text-[12px] text-[#7A8781]">
+          {isRtl
+            ? 'الاستفسار مش تأكيد حجز، ومفيش دفع من خلال الموقع.'
+            : 'An enquiry is not a confirmed booking, and no payment is taken on the website.'}
+        </p>
+        <p className="mt-2 text-[12px] text-[#7A8781]">
+          {isRtl
+            ? 'الصور تعريفية من مكتبات صور مجانية، وليست صور رحلات الشركة.'
+            : 'Photos are illustrative stock images, not photos of our trips.'}
+        </p>
       </div>
     </footer>
   );
