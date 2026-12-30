@@ -108,6 +108,15 @@ export const Footer: React.FC = () => {
                     </span>
                   </a>
                 </li>
+              <li>
+                <a href={`tel:${SITE.phone2Tel}`} className="flex items-center gap-2 hover:text-[#0E4A3C]">
+                  <Phone className="h-4 w-4 shrink-0 text-[#0E4A3C]" />
+                  <span className="tabular-nums" dir="ltr">
+                    {SITE.phone2Display[lang]}
+                  </span>
+                </a>
+              </li>
+
                 <li>
                   <a href={wa()} className="flex items-center gap-2 hover:text-[#0E4A3C]">
                     <MessageCircle className="h-4 w-4 shrink-0 text-[#0E4A3C]" />
@@ -140,6 +149,25 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
+        <div className="mt-10 overflow-hidden rounded-2xl border border-black/10">
+          <iframe
+            title={isRtl ? 'موقع وايت بالاس للسياحة على خرائط جوجل' : 'White Palace Tours location on Google Maps'}
+            src={SITE.mapsEmbedUrl}
+            className="block h-[180px] w-full"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            allowFullScreen
+          />
+        </div>
+        <a
+          href={SITE.mapsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-3 inline-flex items-center gap-2 text-[12.5px] font-bold text-[#0E4A3C] hover:underline"
+        >
+          <MapPin className="h-4 w-4" />
+          {isRtl ? 'افتح اللوكيشن على خرائط جوجل' : 'Open location in Google Maps'}
+        </a>
         <div className="mt-10 flex flex-col gap-2 border-t border-[#EFE3D0] pt-6 text-[12px] text-[#7A8781] sm:flex-row sm:items-center sm:justify-between">
           <span>
             © {new Date().getFullYear()} {isRtl ? 'وايت بالاس للسياحة' : 'White Palace Tours'} ·{' '}

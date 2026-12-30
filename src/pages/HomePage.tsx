@@ -1,5 +1,5 @@
 import React from 'react';
-import { MessageCircle, BadgeCheck, MapPin, Clock, Phone, ArrowLeft } from 'lucide-react';
+import { MessageCircle, BadgeCheck, MapPin, Clock, Phone, Mail, ArrowLeft } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { PROGRAMME_GROUPS, type Programme } from '../data/programmes';
 import { SITE, VISAS_SHORT, FAQ_VISIBLE, wa, type L } from '../data/site';
@@ -272,6 +272,12 @@ export const HomePage: React.FC = () => {
                   <Clock className="h-4 w-4 shrink-0" />
                   {SITE.hours[lang]}
                 </span>
+            <span className="flex items-center gap-2">
+              <Mail className="h-4 w-4 shrink-0" />
+              <a href={`mailto:${SITE.email}`} dir="ltr" className="hover:text-white">
+                {SITE.email}
+              </a>
+            </span>
               </div>
             </div>
             <div className="flex flex-col gap-3 lg:col-span-5 lg:items-end">
@@ -284,6 +290,16 @@ export const HomePage: React.FC = () => {
                   {SITE.phoneDisplay[lang]}
                 </span>
               </a>
+            <a
+              href={`tel:${SITE.phone2Tel}`}
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-white/30 px-6 py-3.5 text-[14px] font-bold text-white"
+            >
+              <Phone className="h-4 w-4" />
+              <span className="tabular-nums" dir="ltr">
+                {SITE.phone2Display[lang]}
+              </span>
+            </a>
+
               <a
                 href={wa(isRtl ? 'استفسار من الموقع' : 'Website enquiry')}
                 className="inline-flex items-center justify-center gap-2 rounded-full border border-white/30 px-6 py-3.5 text-[14px] font-bold text-white"
@@ -298,12 +314,33 @@ export const HomePage: React.FC = () => {
                 className="inline-flex items-center justify-center gap-2 text-[12.5px] font-semibold text-white/80 hover:text-white"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
-                {isRtl ? 'الموقع على الخريطة' : 'Find us on the map'}
+                {isRtl ? 'افتح اللوكيشن على خرائط جوجل' : 'Open location in Google Maps'}
               </a>
             </div>
           </div>
         </div>
-      </section>
+            <div className="mx-auto max-w-[1300px] px-5 pb-12 sm:px-8 lg:pb-16">
+        <div className="overflow-hidden rounded-[24px] border border-[#EFE3D0] shadow-lg">
+          <iframe
+            title={isRtl ? 'موقع وايت بالاس للسياحة على خرائط جوجل' : 'White Palace Tours location on Google Maps'}
+            src={SITE.mapsEmbedUrl}
+            className="block h-[380px] w-full sm:h-[450px]"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            allowFullScreen
+          />
+        </div>
+        <a
+          href={SITE.mapsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#0E4A3C] px-6 py-3 text-[14px] font-bold text-white"
+        >
+          <MapPin className="h-4 w-4" />
+          {isRtl ? 'افتح اللوكيشن على خرائط جوجل' : 'Open location in Google Maps'}
+        </a>
+      </div>
+    </section>
 
       <Footer />
     </div>
