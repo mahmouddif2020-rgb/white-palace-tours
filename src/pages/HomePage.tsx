@@ -6,6 +6,7 @@ import { SITE, VISAS_SHORT, FAQ_VISIBLE, wa, type L } from '../data/site';
 import { Header } from '../components/site/Header';
 import { Footer } from '../components/site/Footer';
 import { HeroRotator } from '../components/site/HeroRotator';
+import { NewYearBanner } from '../components/site/NewYearBanner';
 import {
   Credentials,
   TrustRow,
@@ -116,6 +117,9 @@ export const HomePage: React.FC = () => {
           </>
         }
       />
+
+      {/* New Year 2027 banner — temporary, see src/components/site/NewYearBanner.tsx */}
+      <NewYearBanner />
 
       {/* Programmes */}
       <section id="programmes" className="scroll-mt-24 bg-[#FBF6EE] py-12 lg:py-16">
