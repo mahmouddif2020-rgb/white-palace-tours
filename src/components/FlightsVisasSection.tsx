@@ -41,7 +41,7 @@ const SERVICES: ServiceCard[] = [
       ],
     },
     cta: { ar: 'استفسار عن تذكرة', en: 'Ask about a ticket' },
-    href: '/flights.html',
+    href: '/flights',
     linkLabel: { ar: 'تفاصيل أكتر', en: 'More details' },
     waText: {
       ar: 'مرحباً وايت بالاس، عايز أستفسر عن تذكرة طيران.',

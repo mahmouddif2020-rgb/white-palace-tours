@@ -102,7 +102,7 @@ export const Footer: React.FC = () => {
                 </a>
               </li>
               <li>
-                <a href="/flights.html" className="hover:text-white transition-colors">
+                <a href="/flights" className="hover:text-white transition-colors">
                   {isRtl ? 'حجز تذاكر طيران' : 'Flight tickets'}
                 </a>
               </li>
